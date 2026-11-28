@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moon · Live demo</title>
+<meta name="description" content="Talk to Moon, a little desk companion with a face made of light. Working software prototype: voice, camera, Face ID and 100 expressions.">
+<meta property="og:title" content="Moon · Live demo">
+<meta property="og:description" content="Talk to Moon, a little desk companion with a face made of light.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F3F0EA'/%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='%23000'/%3E%3Cpath d='M10 15q2.5-3 5 0M17 15q2.5-3 5 0' stroke='%23FFE0B0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://*.trycloudflare.com wss://*.trycloudflare.com; worker-src 'self' blob:; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="vendor/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/BeVietnamPro-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Be Vietnam Pro and IBM Plex Mono (SIL Open Font License), self-hosted so the page never waits on Google */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-400-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-500-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-600-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/BeVietnamPro-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-400-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-600-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/fonts/IBMPlexMono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script>
+window.MOON_DEMO = true;
+window.MOON_BACKEND = 'backend.json';
+// Served by the Moon server itself: talk to the same address. On GitHub Pages, backend.json names the server.
+if (!window.MOON_BACKEND) window.MOON_WS = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('moon_lang'); } catch (e) { /* private mode */ }
+  if (l !== 'en' && l !== 'vi') l = /^vi\b/i.test(navigator.language || '') ? 'vi' : 'en';
+  window.MOON_LANG = l; document.documentElement.lang = l;
+})();
+</script>
+<style>
+/* Moon live demo: the device on the left (it stays in view), everything you can try on the right. One dark theme: Moon's face is light on black glass. */
+:root{--bg:#0B0B0C;--panel:#141416;--panel2:#18181B;--line:#232327;--line2:#33333A;--fg:#F4F1EA;--muted:#A6A29B;--dim:#7A766F;
+  --glow:#FFE0B0;--ink:#1C1408;--ok:#8EDDB4;--warn:#F2936A;
+  --font:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --dev:min(78vw,340px);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);overflow-x:hidden}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+[hidden]{display:none!important}
+svg{flex:none}
+
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(16px,calc((100vw - 1180px)/2 + 16px));
+  background:rgba(11,11,12,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:600;font-size:17px;letter-spacing:.01em}
+.brand svg{width:24px;height:24px}
+.pill{font-size:12.5px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.pill[data-link="up"] i{background:var(--ok)}
+.pill[data-link="busy"] i,.pill[data-link="down"] i{background:var(--warn)}
+.seg{margin-left:auto;display:flex;border:1px solid var(--line2);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:64px}
+.stage{position:sticky;top:78px;align-self:start;display:grid;justify-items:center;gap:8px;text-align:center}
+.devwrap{position:relative}
+.device{position:relative;--body:#F3F0EA;--body-2:#D8D2C7;width:var(--dev);aspect-ratio:1/1;border-radius:28%;padding:calc(var(--dev)*.075);
+  background:radial-gradient(130% 130% at 28% 18%,var(--body) 0%,var(--body-2) 100%);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -14px 28px rgba(0,0,0,.10),0 40px 70px -30px rgba(0,0,0,.95),0 0 120px -40px rgba(255,224,176,.25)}
+.glass{width:100%;height:100%;border-radius:24%;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer;position:relative}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 32%,rgba(255,255,255,0) 50%)}
+#face{width:100%;height:auto;aspect-ratio:4/3;display:block}
+.lens{position:absolute;top:calc(var(--dev)*.026);left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#3a3a40,#0d0d10 70%);box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.lens::after{content:"";position:absolute;left:17px;top:3.5px;width:4px;height:4px;border-radius:50%;background:#bdb7ad;transition:background .3s,box-shadow .3s}
+.lens.on::after{background:#4FD58A;box-shadow:0 0 6px #4FD58A}
+.cambox{position:absolute;top:-8px;right:-14px;width:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.cambox video{display:block;width:100%;transform:scaleX(-1)}
+.cambox span{position:absolute;left:6px;bottom:3px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;font-family:var(--mono)}
+.state{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;margin-top:10px}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+body[data-state="listen"] .state i{background:var(--warn)}
+body[data-state="think"] .state i{background:var(--glow)}
+body[data-state="offline"] .state i,body[data-state="sleep"] .state i,body[data-state="boot"] .state i,body[data-state="busy"] .state i{background:#666}
+.heard{font-size:14.5px;color:var(--muted);min-height:1.45em;margin:0;max-width:34ch}
+.cap{font-size:21px;font-weight:500;line-height:1.4;min-height:2.8em;margin:0;max-width:28ch;text-wrap:balance}
+
+.composer{display:flex;gap:8px;width:min(100%,420px);margin-top:4px}
+.mic{flex:none;height:50px;min-width:50px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--glow);color:var(--ink);display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;font-weight:600;font-size:15px;position:relative}
+.mic svg{width:20px;height:20px}
+.mic:disabled{opacity:.55;cursor:default}
+body[data-state="listen"] .mic{background:var(--warn)}
+body[data-state="listen"] .mic::before{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--warn);opacity:.6;animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.96);opacity:.7}to{transform:scale(1.12);opacity:0}}
+.field{flex:1;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:0 4px 0 16px;min-width:0}
+.field:focus-within{border-color:#6b6558}
+.field input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:inherit;font-size:15px;padding:12px 0;outline:none}
+.field input::placeholder{color:var(--dim)}
+.send{flex:none;border:0;background:none;width:42px;height:42px;border-radius:50%;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.send:hover{color:var(--fg);background:var(--panel2)}
+.send svg{width:19px;height:19px}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.tg{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line2);background:none;border-radius:999px;padding:7px 13px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.tg svg{width:16px;height:16px}
+.tg:hover{color:var(--fg)}
+.tg[aria-pressed="true"]{color:var(--fg);border-color:#7d735f;background:rgba(255,224,176,.07)}
+.tg em{font-style:normal;color:var(--dim);font-size:12.5px}
+.tg[aria-pressed="true"] em{color:var(--glow)}
+.notice{width:min(100%,420px);font-size:13.5px;line-height:1.45;color:var(--fg);background:rgba(242,147,106,.12);border:1px solid rgba(242,147,106,.4);border-radius:12px;padding:9px 13px;text-align:left}
+.flash{font-size:13px;color:var(--glow);min-height:1.2em;margin:0}
+
+.side{min-width:0}
+.side>section{padding:30px 0;border-top:1px solid var(--line)}
+.side>section:first-child{border-top:0;padding-top:6px}
+h1{font-size:clamp(34px,4.4vw,50px);line-height:1.06;font-weight:600;letter-spacing:-.025em;margin:0 0 14px}
+.lede{font-size:17.5px;color:var(--muted);max-width:52ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--fg)}
+.facts li{display:inline-flex;gap:8px;align-items:center}
+.facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--glow)}
+h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:60ch}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.glabel{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:18px 0 8px}
+.glabel:first-of-type{margin-top:0}
+.tries{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.try{text-align:left;border:1px solid var(--line2);background:var(--panel);border-radius:14px;padding:11px 38px 12px 14px;cursor:pointer;display:grid;gap:1px;position:relative;min-height:56px;align-content:center}
+.try:hover{border-color:#4b4a50;background:var(--panel2)}
+.try b{font-weight:500;font-size:15px;line-height:1.35}
+.try small{color:var(--dim);font-size:12.5px}
+.try::after{content:"";position:absolute;right:13px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:1.5px solid var(--line2)}
+.try[data-done]::after{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' stroke='%230B0B0C' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.try .tip{position:absolute;left:14px;right:14px;bottom:-1px;transform:translateY(100%);font-size:12.5px;color:var(--glow);background:var(--bg);padding:4px 0;z-index:2}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:thin}
+.tab{flex:none;border:1px solid var(--line2);background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
+.chip:hover{border-color:#5b5850}
+.chip[aria-pressed="true"]{border-color:var(--glow);color:var(--glow)}
+
+.log{display:grid;gap:12px;max-height:440px;overflow:auto;padding-right:4px}
+.log .empty{color:var(--dim);font-size:14.5px;margin:0}
+.msg{display:grid;gap:1px;max-width:62ch}
+.msg .who{font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg p{margin:0;font-size:15.5px}
+.msg.you p{color:var(--muted)}
+.badge{font-family:var(--mono);font-size:11px;color:var(--glow);border:1px solid rgba(255,224,176,.3);border-radius:6px;padding:0 6px}
+.sys{font-family:var(--mono);font-size:12px;color:var(--ok)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 26px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:3px}
+.steps b{font-weight:600;font-size:15.5px;display:flex;gap:10px;align-items:baseline}
+.steps b::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--glow);font-weight:400}
+.steps span{color:var(--muted);font-size:14.5px}
+.livebox{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:var(--panel)}
+.livebox h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);font-weight:500}
+.hud{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75;overflow-wrap:anywhere}
+.hud b{color:var(--fg);font-weight:600}
+
+.plist{margin:0;padding:0 0 0 18px;display:grid;gap:8px;color:var(--muted);font-size:15px;max-width:66ch}
+.plist li::marker{color:var(--glow)}
+
+.rate{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.rate button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-weight:600}
+.rate button[aria-pressed="true"]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
+.rate small{color:var(--dim);font-size:12.5px;margin:0 6px}
+textarea{width:100%;min-height:104px;resize:vertical;background:var(--panel);border:1px solid var(--line2);border-radius:14px;color:var(--fg);font:inherit;font-size:15px;padding:12px 14px}
+textarea::placeholder{color:var(--dim)}
+.fbrow{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--fg);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.fbmsg{font-size:14px;color:var(--muted)}
+
+footer{max-width:1180px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+
+@media (max-width:920px){
+  .wrap{grid-template-columns:1fr;gap:8px;padding-top:18px}
+  .stage{position:static}
+  .side>section:first-child{border-top:1px solid var(--line);padding-top:30px}
+  .cap{font-size:19px}
+}
+@media (max-width:480px){
+  .mic span{display:none}
+  .mic{padding:0;width:50px}
+  .cambox{right:-6px;width:78px}
+  .tries{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-state="boot">
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F3F0EA"/><rect x="4" y="4" width="24" height="24" rx="7" fill="#000"/><path d="M10 15q2.5-3 5 0M17 15q2.5-3 5 0" stroke="#FFE0B0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Moon</div>
+  <span class="pill" id="linkpill" data-link="boot"><i></i><span id="linktext">Connecting…</span></span>
+  <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div>
+</header>
+
+<main class="wrap">
+  <section class="stage" id="stage" aria-label="Moon">
+    <div class="devwrap">
+      <div class="device" id="device"><i class="lens" id="lens" title="Camera"></i><div class="glass" id="glass"><canvas id="face" role="img" aria-label="Moon's face"></canvas></div></div>
+      <div class="cambox" id="cambox" hidden><video id="camv" muted playsinline></video><span data-t="camview">Moon's view</span></div>
+    </div>
+    <div class="state" aria-live="polite"><i></i><span id="state">Connecting…</span></div>
+    <p class="heard" id="heard"></p>
+    <p class="cap" id="cap" aria-live="polite">Starting Moon…</p>
+    <div class="notice" id="notice" hidden></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="miclabel">Talk</span></button>
+      <label class="field"><input id="say" maxlength="300" enterkeyhint="send" data-tp="placeholder" placeholder="Type to Moon…"><button type="submit" class="send" id="send" data-ta="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></label>
+    </form>
+    <p class="flash" id="flash" aria-live="polite"></p>
+    <div class="toggles">
+      <button type="button" class="tg" id="tgcam" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg><span data-t="camera">Camera</span> <em id="camstat">off</em></button>
+      <button type="button" class="tg" id="tghands" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="handsfree">Hands-free</span></button>
+      <button type="button" class="tg" id="tginit" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="first">Speaks first</span></button>
+      <button type="button" class="tg" id="tgsleep" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg><span id="sleeplabel" data-t="sleep">Sleep</span></button>
+    </div>
+  </section>
+
+  <div class="side">
+    <section id="intro">
+      <h1 data-t="h1">Meet Moon</h1>
+      <p class="lede" data-t="lede"></p>
+      <ul class="facts"><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ul>
+    </section>
+
+    <section id="try">
+      <div class="head"><h2 data-t="try_h">Try these</h2><span class="count" id="progress"></span></div>
+      <p class="sub" data-t="try_sub"></p>
+      <div id="tries"></div>
+    </section>
+
+    <section id="faces">
+      <h2 data-t="faces_h">Make a face</h2>
+      <p class="sub" data-t="faces_sub"></p>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section id="conv">
+      <h2 data-t="log_h">Conversation</h2>
+      <p class="sub" data-t="log_sub"></p>
+      <div class="log" id="log" aria-live="polite"><p class="empty" data-t="log_empty"></p></div>
+    </section>
+
+    <section id="how">
+      <h2 data-t="how_h">How Moon works</h2>
+      <p class="sub" data-t="how_sub"></p>
+      <ol class="steps">
+        <li><b data-t="how1_t"></b><span data-t="how1"></span></li>
+        <li><b data-t="how2_t"></b><span data-t="how2"></span></li>
+        <li><b data-t="how3_t"></b><span data-t="how3"></span></li>
+        <li><b data-t="how4_t"></b><span data-t="how4"></span></li>
+      </ol>
+      <div class="livebox"><h3 data-t="live_h">Live numbers</h3><div class="hud" id="hud">…</div></div>
+    </section>
+
+    <section id="privacy">
+      <h2 data-t="priv_h">Your privacy</h2>
+      <ul class="plist"><li data-t="priv1"></li><li data-t="priv2"></li><li data-t="priv3"></li><li data-t="priv4"></li><li data-t="priv5"></li></ul>
+    </section>
+
+    <section id="feedback">
+      <h2 data-t="fb_h">Tell us what you think</h2>
+      <p class="sub" data-t="fb_q"></p>
+      <div class="rate" id="rate" role="group"><small data-t="fb_lo"></small></div>
+      <textarea id="fbtext" maxlength="1500" data-tp="fb_ph"></textarea>
+      <div class="fbrow"><button type="button" class="btn" id="fbsend" data-t="fb_send">Send feedback</button><span class="fbmsg" id="fbmsg" aria-live="polite"></span></div>
+    </section>
+  </div>
+</main>
+<footer data-t="footer"></footer>
+<script>
+// ---------- Face renderer v3: warm light on true black, 320x240 ----------
+const W = 320, H = 240;
+const FEAT = '#FFF1D6', GLOW = 'rgba(255,224,176,0.6)', HEART = '#FF7D88', BLUE = '#8FD3FF', WARN = '#FF8A65';
+const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
+const MONO = '"IBM Plex Mono", ui-monospace, monospace';
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+function rr(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function heartPath(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.55);
+  ctx.bezierCurveTo(x - s * 1.1, y - s * 0.1, x - s * 0.55, y - s * 0.9, x, y - s * 0.35);
+  ctx.bezierCurveTo(x + s * 0.55, y - s * 0.9, x + s * 1.1, y - s * 0.1, x, y + s * 0.55);
+  ctx.closePath();
+}
+function starPath(ctx, x, y, ro, ri, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? ri : ro, a = rot - Math.PI / 2 + i * Math.PI / 5;
+    if (i === 0) ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); else ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+  }
+  ctx.closePath();
+}
+function sparklePath(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
+  ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.closePath();
+}
+function dropPath(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - s * 1.3);
+  ctx.bezierCurveTo(x + s * 0.2, y - s * 0.6, x + s, y - s * 0.1, x + s, y + s * 0.35);
+  ctx.arc(x, y + s * 0.35, s, 0, Math.PI);
+  ctx.bezierCurveTo(x - s, y - s * 0.1, x - s * 0.2, y - s * 0.6, x, y - s * 1.3);
+  ctx.closePath();
+}
+
+function drawEye(ctx, x, y, w, h, p, shape, s, ov, t) {
+  ctx.save();
+  if (p.eyeRot) { ctx.translate(x, y); ctx.rotate(s * p.eyeRot * Math.PI / 180); ctx.translate(-x, -y); }
+  drawEyeShape(ctx, x, y, w, h, p, shape, s, ov, t);
+  ctx.restore();
+}
+
+function drawEyeShape(ctx, x, y, w, h, p, shape, s, ov, t) {
+  ctx.fillStyle = FEAT; ctx.strokeStyle = FEAT; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (shape === 'crescent') { ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - w / 2 + 2, y + 10); ctx.quadraticCurveTo(x, y - 26, x + w / 2 - 2, y + 10); ctx.stroke(); return; }
+  if (shape === 'closed') { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - w / 2 + 3, y + 4); ctx.quadraticCurveTo(x, y + 16, x + w / 2 - 3, y + 4); ctx.stroke(); return; }
+  if (shape === 'line') { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - w / 2 + 4, y + 2); ctx.lineTo(x + w / 2 - 4, y + 2); ctx.stroke(); return; }
+  if (shape === 'x') { const r = 12; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); return; }
+  if (shape === 'star') { starPath(ctx, x, y, 21, 9, Math.sin(t * 1.5) * 0.25); ctx.fill(); return; }
+  if (shape === 'dot') { ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); return; }
+  if (shape === 'ring') { ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y, w * 0.5, h * 0.42, 0, 0, Math.PI * 2); ctx.stroke(); return; }
+  if (shape === 'chev') { const r = 13, d = -s; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - d * r * 0.8, y - r); ctx.lineTo(x + d * r * 0.6, y); ctx.lineTo(x - d * r * 0.8, y + r); ctx.stroke(); return; }
+  if (shape === 'spiral') {
+    ctx.lineWidth = 4; ctx.beginPath();
+    for (let i = 0; i <= 56; i++) { const a = i * 0.34 + t * 4 * s, r = 1 + i * 0.32, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+    ctx.stroke(); return;
+  }
+  if (shape === 'heart') {
+    const k = 0.92 + 0.08 * Math.sin(t * 5);
+    ctx.save(); ctx.shadowColor = 'rgba(255,110,130,0.65)'; ctx.fillStyle = HEART; heartPath(ctx, x, y + 2, 28 * k); ctx.fill(); ctx.restore();
+    return;
+  }
+  if (shape === 'digits' && ov.clock) { ctx.font = '600 54px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ov.clock[s < 0 ? 0 : 1], x, y + 3); return; }
+  // oval and pupil eyes
+  const oh = h * clamp(p.eyeOpen, 0, 1.3);
+  if (oh < 8) { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - w / 2 + 3, y); ctx.quadraticCurveTo(x, y + 5, x + w / 2 - 3, y); ctx.stroke(); return; }
+  rr(ctx, x - w / 2, y - oh / 2, w, oh, Math.min(w / 2, oh / 2)); ctx.fill();
+  if (shape === 'pupil') {
+    ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = '#000'; ctx.beginPath();
+    ctx.arc(x + p.lookX * w * 0.2, y + p.lookY * oh * 0.2 + oh * 0.06, Math.min(w, oh) * 0.27, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  if (p.tilt > 0.02 || p.lidBottom > 0.02 || p.lidTop > 0.02 || p.angry > 0.02) {
+    // Lids only ever cut inside the eye, so nothing dark spills onto the face.
+    ctx.save();
+    rr(ctx, x - w / 2 - 1, y - oh / 2 - 1, w + 2, oh + 2, Math.min(w / 2, oh / 2) + 1); ctx.clip();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#000';
+    const top = y - oh / 2 - 3, outerX = x + s * (w / 2 + 3), innerX = x - s * (w / 2 + 3);
+    if (p.tilt > 0.02) { ctx.beginPath(); ctx.moveTo(innerX, top); ctx.lineTo(outerX, top); ctx.lineTo(outerX, top + oh * 0.42 * p.tilt); ctx.closePath(); ctx.fill(); }
+    if (p.angry > 0.02) { ctx.beginPath(); ctx.moveTo(outerX, top); ctx.lineTo(innerX, top); ctx.lineTo(innerX, top + oh * 0.48 * p.angry); ctx.closePath(); ctx.fill(); }
+    if (p.lidTop > 0.02) ctx.fillRect(x - w, top, 2 * w, oh * 0.9 * p.lidTop + 3);
+    if (p.lidBottom > 0.02) { ctx.beginPath(); ctx.ellipse(x, y + oh - oh * 0.45 * p.lidBottom, w * 0.85, oh * 0.5, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+}
+
+function drawSpecialMouth(ctx, mx, my, m, t) {
+  ctx.strokeStyle = FEAT; ctx.fillStyle = FEAT; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 6;
+  if (m === 'tongue') {
+    ctx.beginPath(); ctx.moveTo(mx - 20, my - 2); ctx.quadraticCurveTo(mx, my + 14, mx + 20, my - 2); ctx.stroke();
+    ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = '#FF8FA0'; ctx.beginPath(); ctx.ellipse(mx + 5, my + 6, 7, 9, 0, 0, Math.PI); ctx.fill(); ctx.restore();
+    return true;
+  }
+  if (m === 'teeth') {
+    rr(ctx, mx - 22, my - 8, 44, 18, 9); ctx.fill();
+    ctx.save(); ctx.shadowBlur = 0; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx - 20, my + 1); ctx.lineTo(mx + 20, my + 1); ctx.stroke(); ctx.restore();
+    return true;
+  }
+  if (m === 'grimace') {
+    ctx.lineWidth = 4; rr(ctx, mx - 22, my - 7, 44, 15, 5); ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let i = 1; i < 4; i++) { ctx.moveTo(mx - 22 + i * 11, my - 7); ctx.lineTo(mx - 22 + i * 11, my + 8); }
+    ctx.moveTo(mx - 22, my + 0.5); ctx.lineTo(mx + 22, my + 0.5); ctx.stroke();
+    return true;
+  }
+  if (m === 'smirk') { ctx.beginPath(); ctx.moveTo(mx - 16, my + 3); ctx.quadraticCurveTo(mx + 6, my + 9, mx + 20, my - 6); ctx.stroke(); return true; }
+  if (m === 'pout') { ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(mx - 9, my + 4); ctx.quadraticCurveTo(mx, my - 3, mx + 9, my + 4); ctx.stroke(); return true; }
+  if (m === 'kiss') { ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(mx - 3, my - 9); ctx.quadraticCurveTo(mx + 9, my - 7, mx + 1, my); ctx.quadraticCurveTo(mx + 9, my + 7, mx - 3, my + 9); ctx.stroke(); return true; }
+  if (m === 'yawn') { ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(mx, my + 4, 12, 15 + Math.sin(t * 2) * 2, 0, 0, Math.PI * 2); ctx.stroke(); return true; }
+  if (m === 'zigzag') {
+    ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(mx - 24, my);
+    for (let i = 1; i <= 6; i++) ctx.lineTo(mx - 24 + i * 8, my + (i % 2 ? -5 : 5));
+    ctx.stroke(); return true;
+  }
+  return false;
+}
+
+// Speaking mouth, driven by four numbers from Moon's own voice: open, wide, round, teeth.
+// One continuous shape: a pressed line for m/b/p, a wide lens for ee, a tall opening for ah, and a ring
+// that grows out of the opening for oo/oh. The expression's smile or frown stays on the corners.
+function drawTalkMouth(ctx, mx, my, v, p) {
+  const o = clamp(v.open, 0, 1), wd = clamp(v.wide, 0, 1), rd = clamp(v.round, 0, 1), te = clamp(v.teeth, 0, 1);
+  const mood = clamp(p.mouthCurve, -0.6, 1);
+  const hw = 22 * clamp(p.mouthW, 0.8, 1.15) * (0.74 + 0.4 * wd) * (1 - 0.32 * rd);
+  ctx.strokeStyle = FEAT; ctx.fillStyle = FEAT; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const cy = my - mood * 3 * (1 - rd);             // corners lift with a smile (not while the lips are rounded)
+  if (o < 0.06 && te < 0.35) {
+    ctx.lineWidth = 6.5; ctx.beginPath(); ctx.moveTo(mx - hw, cy); ctx.quadraticCurveTo(mx, my + mood * 8, mx + hw, cy); ctx.stroke();
+    return;
+  }
+  // From an almond (wide vowels) to a true ellipse (rounded lips): control points move out to the corners
+  // and 4/3 of the half-height, the two-curve approximation of an ellipse.
+  const th = o * (2 + 9 * rd), bh = 2 + o * (25 - 9 * wd) * (1 - 0.35 * rd) + mood * 3 * (1 - rd);
+  const k = 0.62 + 0.3 * wd * (1 - rd) + 0.38 * rd, midY = my + (bh - th) / 2;
+  const ry0 = (th + bh) / 2, ry = ry0 + (Math.max(ry0, hw * 0.8) - ry0) * rd;   // rounded lips are about as tall as wide
+  const top = midY - ry * (1 + rd / 3), bot = midY + ry * (1 + rd / 3), cyR = cy + (midY - cy) * rd;
+  ctx.beginPath(); ctx.moveTo(mx - hw, cyR);
+  ctx.bezierCurveTo(mx - hw * k, top + (my - th - top) * (1 - rd), mx + hw * k, top + (my - th - top) * (1 - rd), mx + hw, cyR);
+  ctx.bezierCurveTo(mx + hw * k, bot + (my + bh - bot) * (1 - rd), mx - hw * k, bot + (my + bh - bot) * (1 - rd), mx - hw, cyR);
+  ctx.closePath(); ctx.lineWidth = 5; ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = '#000'; ctx.strokeStyle = '#000';
+  if (rd > 0.25) {                                  // the ring of an o / u: the inside opens up as the lips round
+    const a = Math.min(1, (rd - 0.25) / 0.6);
+    ctx.beginPath(); ctx.ellipse(mx, midY, Math.max(0.5, (hw - 3) * a), Math.max(0.5, (ry - 3) * a), 0, 0, Math.PI * 2); ctx.fill();
+  }
+  if (te > 0.35) {                                  // the edge of the teeth for s, f, v, th
+    ctx.globalAlpha = Math.min(1, (te - 0.35) * 2.2); ctx.lineWidth = 2.2; ctx.beginPath();
+    ctx.moveTo(mx - hw * 0.72, my + 1 + o * 3); ctx.lineTo(mx + hw * 0.72, my + 1 + o * 3); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawMouth(ctx, mx, my, p, t, ov) {
+  const mw = 22 * p.mouthW, cv = p.mouthCurve * 14, op = Math.max(0, p.mouthOpen) * 20;
+  if (ov.talk && !p.mouth) { drawTalkMouth(ctx, mx, my, ov.talk, p); return; }
+  ctx.strokeStyle = FEAT; ctx.fillStyle = FEAT; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 6;
+  if (ov.listen) {
+    const lv = 0.25 + 0.75 * (ov.level || 0);
+    ctx.lineWidth = 4; ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const xx = mx - 46 + i * 2.3, env = Math.sin(i / 40 * Math.PI);
+      const yy = my + Math.sin(i * 0.55 + t * 9) * env * 9 * lv * Math.sin(t * 3 + i * 0.2);
+      if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke(); return;
+  }
+  if (p.mouth && drawSpecialMouth(ctx, mx, my, p.mouth, t)) return;
+  if (p.wavy > 0.5 && op < 2) {
+    ctx.beginPath(); ctx.moveTo(mx - mw, my);
+    for (let i = 1; i <= 8; i++) ctx.lineTo(mx - mw + i * (2 * mw / 8), my + Math.sin(i * 1.6 + t * 3) * 3);
+    ctx.stroke(); return;
+  }
+  if (op < 2) { ctx.beginPath(); ctx.moveTo(mx - mw, my); ctx.quadraticCurveTo(mx, my + cv, mx + mw, my); ctx.stroke(); return; }
+  if (p.mouthW < 0.62) { ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(mx, my + 3, Math.max(6, mw * 0.75), op * 0.5 + 5, 0, 0, Math.PI * 2); ctx.stroke(); return; }
+  ctx.beginPath(); ctx.moveTo(mx - mw, my);
+  ctx.quadraticCurveTo(mx, my + cv * 0.5, mx + mw, my);
+  ctx.quadraticCurveTo(mx, my + cv + op * 1.5, mx - mw, my);
+  ctx.closePath(); ctx.fill();
+}
+
+// Effects that travel with the face: tears, sweat, hearts, sparkles and friends.
+function drawFx(ctx, fx, t, ey, lx) {
+  if (!fx || !fx.length) return;
+  ctx.save();
+  ctx.shadowColor = GLOW; ctx.shadowBlur = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  fx.forEach(function (f) {
+    ctx.globalAlpha = 1; ctx.fillStyle = FEAT; ctx.strokeStyle = FEAT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (f === 'sparkle') {
+      [[240, 58, 9, 0], [84, 66, 7, 1.7], [252, 148, 6, 3.1]].forEach(function (s) { const k = 0.6 + 0.4 * Math.sin(t * 4 + s[3]); ctx.globalAlpha = k; sparklePath(ctx, s[0], s[1], s[2] * k + 2); ctx.fill(); });
+    } else if (f === 'confetti') {
+      const cols = [HEART, '#FFD36E', BLUE, '#A7E8BD', FEAT];
+      ctx.shadowBlur = 0;
+      for (let i = 0; i < 16; i++) {
+        const x = (i * 53) % 300 + 10, y = (t * 60 + i * 37) % 250 - 10;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 3 + i); ctx.fillStyle = cols[i % 5]; ctx.fillRect(-3, -1.5, 6, 3); ctx.restore();
+      }
+    } else if (f === 'sweat') {
+      ctx.fillStyle = BLUE; dropPath(ctx, 230, 62 + (t * 12) % 8, 5); ctx.fill();
+    } else if (f === 'tear') {
+      ctx.fillStyle = BLUE;
+      [-1, 1].forEach(function (s) { const ph = (t * 0.9 + (s > 0 ? 0.5 : 0)) % 1; ctx.globalAlpha = 1 - ph * 0.6; dropPath(ctx, 160 + s * 46 + lx + s * 8, ey + 30 + ph * 46, 4); ctx.fill(); });
+    } else if (f === 'hearts') {
+      ctx.fillStyle = HEART;
+      for (let i = 0; i < 3; i++) { const ph = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI); heartPath(ctx, 246 + i * 14 + Math.sin(ph * 6) * 4, 190 - ph * 140, 7); ctx.fill(); }
+    } else if (f === 'dots') {
+      for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.25 + 0.75 * Math.max(0, Math.sin(t * 5 - i * 0.8)); ctx.beginPath(); ctx.arc(228 + i * 13, 50 - i * 5, 3 + i * 0.8, 0, Math.PI * 2); ctx.fill(); }
+    } else if (f === 'q' || f === 'ex') {
+      ctx.font = '700 26px ' + FONT; ctx.fillText(f === 'q' ? '?' : '!', 246, 54 + Math.sin(t * 4) * 3);
+    } else if (f === 'bulb') {
+      const k = 0.75 + 0.25 * Math.sin(t * 6);
+      ctx.globalAlpha = k; ctx.beginPath(); ctx.arc(160, 26, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillRect(155, 36, 10, 5);
+      ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i < 5; i++) { const a = Math.PI + i * Math.PI / 4; ctx.moveTo(160 + Math.cos(a) * 15, 26 + Math.sin(a) * 15); ctx.lineTo(160 + Math.cos(a) * 21, 26 + Math.sin(a) * 21); }
+      ctx.stroke();
+    } else if (f === 'rain') {
+      ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.arc(232, 34, 8, Math.PI * 0.9, Math.PI * 1.9); ctx.arc(246, 30, 10, Math.PI * 1.15, Math.PI * 1.95);
+      ctx.arc(257, 37, 7, Math.PI * 1.5, Math.PI * 0.5); ctx.lineTo(230, 44); ctx.arc(230, 37, 7, Math.PI * 0.5, Math.PI * 1.1); ctx.stroke();
+      ctx.strokeStyle = BLUE; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) { const ph = (t * 1.5 + i * 0.27) % 1; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.moveTo(232 + i * 8, 50 + ph * 18); ctx.lineTo(229 + i * 8, 56 + ph * 18); ctx.stroke(); }
+    } else if (f === 'vein') {
+      ctx.strokeStyle = WARN; ctx.lineWidth = 3; const x = 248, y = 56, k = 1 + 0.12 * Math.sin(t * 8);
+      ctx.beginPath();
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) { ctx.moveTo(x + q[0] * 3 * k, y + q[1] * 9 * k); ctx.quadraticCurveTo(x + q[0] * 3 * k, y + q[1] * 3 * k, x + q[0] * 9 * k, y + q[1] * 3 * k); });
+      ctx.stroke();
+    } else if (f === 'steam') {
+      [70, 250].forEach(function (x, j) { for (let i = 0; i < 2; i++) { const ph = (t * 0.9 + i * 0.5 + j * 0.25) % 1; ctx.globalAlpha = (1 - ph) * 0.8; ctx.beginPath(); ctx.arc(x + Math.sin(ph * 6) * 4, 60 - ph * 40, 5 + ph * 6, 0, Math.PI * 2); ctx.fill(); } });
+    } else if (f === 'dizzy') {
+      for (let i = 0; i < 3; i++) { const a = t * 3 + i * 2.09; starPath(ctx, 160 + Math.cos(a) * 56, 44 + Math.sin(a) * 10, 7, 3, 0); ctx.globalAlpha = 0.6 + 0.4 * Math.sin(a); ctx.fill(); }
+    } else if (f === 'shades') {
+      ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = '#000';
+      [-1, 1].forEach(function (s) { rr(ctx, 160 + s * 46 + lx - 30, ey - 20, 60, 38, 14); ctx.fill(); });
+      ctx.restore();
+      ctx.lineWidth = 3; [-1, 1].forEach(function (s) { rr(ctx, 160 + s * 46 + lx - 30, ey - 20, 60, 38, 14); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(160 + lx - 16, ey - 8); ctx.lineTo(160 + lx + 16, ey - 8); ctx.stroke();
+      ctx.globalAlpha = 0.7; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(160 - 46 + lx - 18, ey - 8); ctx.lineTo(160 - 46 + lx - 8, ey - 14); ctx.stroke();
+    } else if (f === 'notes') {
+      ctx.font = '600 17px system-ui, sans-serif';
+      for (let i = 0; i < 3; i++) { const ph = (t * 0.6 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.9; ctx.fillText(i % 2 ? '♫' : '♪', 252 + i * 14 + Math.sin(ph * 6) * 4, 196 - ph * 120); }
+    } else if (f === 'sun') {
+      ctx.fillStyle = '#FFD36E'; ctx.strokeStyle = '#FFD36E'; ctx.beginPath(); ctx.arc(46, 42, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + t * 0.6; ctx.moveTo(46 + Math.cos(a) * 15, 42 + Math.sin(a) * 15); ctx.lineTo(46 + Math.cos(a) * 20, 42 + Math.sin(a) * 20); }
+      ctx.stroke();
+    } else if (f === 'snow') {
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 7; i++) {
+        const x = 20 + i * 45 + Math.sin(t + i) * 6, y = (t * 25 + i * 41) % 250 - 6;
+        ctx.globalAlpha = 0.8; ctx.beginPath();
+        for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.moveTo(x - Math.cos(a) * 4, y - Math.sin(a) * 4); ctx.lineTo(x + Math.cos(a) * 4, y + Math.sin(a) * 4); }
+        ctx.stroke();
+      }
+    } else if (f === 'z') {
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      for (let i = 0; i < 3; i++) { const ph = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8; ctx.font = '600 ' + (11 + i * 4) + 'px ' + FONT; ctx.fillText('z', 224 + i * 13 + ph * 8, 72 - ph * 32 - i * 6); }
+    }
+  });
+  ctx.restore();
+}
+
+function drawMicCut(ctx) {
+  ctx.save();
+  ctx.strokeStyle = WARN; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  const x = 296, y = 214;
+  rr(ctx, x - 4.5, y - 10, 9, 14, 4.5); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 8, y - 2); ctx.quadraticCurveTo(x, y + 9, x + 8, y - 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, y + 6); ctx.lineTo(x, y + 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 10, y - 12); ctx.lineTo(x + 10, y + 10); ctx.stroke();
+  ctx.restore();
+}
+
+// Overlays that belong to the screen, not the face: timer ring, weather, AC, family heart.
+function drawOverlays(ctx, ov, t) {
+  const now = performance.now();
+  ctx.save();
+  ctx.fillStyle = FEAT; ctx.strokeStyle = FEAT; ctx.lineCap = 'round';
+  if (ov.think) {
+    for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.25 + 0.75 * Math.max(0, Math.sin(t * 5 - i * 0.8)); ctx.beginPath(); ctx.arc(228 + i * 13, 50 - i * 5, 3 + i * 0.8, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  if (ov.z) {
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    for (let i = 0; i < 3; i++) { const ph = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8; ctx.font = '600 ' + (11 + i * 4) + 'px ' + FONT; ctx.fillText('z', 224 + i * 13 + ph * 8, 72 - ph * 32 - i * 6); }
+    ctx.globalAlpha = 1;
+  }
+  if (ov.timer) {
+    const rem = Math.max(0, ov.timer.end - now), fr = rem / ov.timer.total;
+    const m = 5, ww = W - 2 * m, hh = H - 2 * m, per = 2 * (ww + hh);
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.14; rr(ctx, m, m, ww, hh, 18); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.setLineDash([per * fr, per]); rr(ctx, m, m, ww, hh, 18); ctx.stroke(); ctx.setLineDash([]);
+    const s = Math.ceil(rem / 1000);
+    ctx.globalAlpha = 0.85; ctx.font = '600 12px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + (ov.timer.label ? ' · ' + ov.timer.label : ''), 160, 26);
+    ctx.globalAlpha = 1;
+  }
+  if (ov.weather && now < ov.weather.until) {
+    ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.arc(30, 40, 8, Math.PI * 0.9, Math.PI * 1.9); ctx.arc(44, 36, 10, Math.PI * 1.15, Math.PI * 1.95);
+    ctx.arc(55, 43, 7, Math.PI * 1.5, Math.PI * 0.5); ctx.lineTo(28, 50); ctx.arc(28, 43, 7, Math.PI * 0.5, Math.PI * 1.1); ctx.stroke();
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) { const ph = (t * 1.5 + i * 0.27) % 1; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.moveTo(30 + i * 8, 56 + ph * 18); ctx.lineTo(27 + i * 8, 62 + ph * 18); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.font = '600 15px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(ov.weather.temp + '°', 68, 47);
+  }
+  if (ov.ac && now < ov.ac.until) {
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 3; i++) { const ph = (t * 1.1 + i * 0.33) % 1, y = 76 + i * 40; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8; ctx.beginPath(); ctx.moveTo(10 + ph * 50, y); ctx.quadraticCurveTo(28 + ph * 50, y - 8, 46 + ph * 50, y); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.font = '600 15px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(ov.ac.on ? ov.ac.temp + '°' : 'Off', 16, 32);
+  }
+  if (ov.notes && now < ov.notes) {
+    ctx.font = '600 17px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    for (let i = 0; i < 3; i++) { const ph = (t * 0.6 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.9; ctx.fillText(i % 2 ? '♫' : '♪', 252 + i * 14 + Math.sin(ph * 6) * 4, 196 - ph * 120); }
+    ctx.globalAlpha = 1;
+  }
+  if (ov.heart && now < ov.heart) { const k = 1 + 0.12 * Math.sin(t * 6); ctx.fillStyle = HEART; heartPath(ctx, 286, 32, 10 * k); ctx.fill(); }
+  ctx.restore();
+}
+
+function drawFace(ctx, p, shape, ov, t) {
+  ctx.save();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const br = 0.05 + 0.03 * Math.sin(t * 1.2);
+  const rg = ctx.createRadialGradient(160, 118, 6, 160, 118, 150);
+  rg.addColorStop(0, 'rgba(255,226,186,' + br.toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,226,186,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+  const lx = p.lookX * 16, ly = p.lookY * 10, by = p.bounce * Math.sin(t * 14) * 3;
+  const ey = 108 + ly + by;
+  ctx.save();
+  ctx.translate(160, 124); ctx.rotate((p.roll || 0) * Math.PI / 180); ctx.translate(-160 + (p.x || 0), -124 + (p.y || 0));
+  if (p.cheek > 0.02) {
+    ctx.fillStyle = 'rgba(255,140,120,' + (0.2 * p.cheek).toFixed(3) + ')';
+    [-1, 1].forEach(function (s) { ctx.beginPath(); ctx.ellipse(160 + s * 80 + lx * 0.6, 146 + ly * 0.6 + by, 15, 9, 0, 0, Math.PI * 2); ctx.fill(); });
+  }
+  ctx.shadowColor = GLOW; ctx.shadowBlur = 14;
+  [-1, 1].forEach(function (s) {
+    const sh = Array.isArray(shape) ? shape[s < 0 ? 0 : 1] : shape;
+    const x = 160 + s * 46 + lx, w = 38 * p.eyeW;
+    const h = 62 * p.eyeH * (s === 1 && p.asym > 0 ? 1 - 0.28 * p.asym : 1);
+    drawEye(ctx, x, ey, w, h, p, sh, s, ov, t);
+  });
+  if (shape === 'digits' && ov.clock) {
+    ctx.fillStyle = FEAT; ctx.globalAlpha = Math.floor(t * 2) % 2 === 0 ? 1 : 0.25;
+    ctx.beginPath(); ctx.arc(160 + lx, ey - 9, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(160 + lx, ey + 11, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  drawMouth(ctx, 160 + lx * 0.5, 170 + ly * 0.6 + by, p, t, ov);
+  drawFx(ctx, ov.fx, t, ey, lx);
+  ctx.restore();
+  ctx.shadowColor = GLOW; ctx.shadowBlur = 6;
+  drawOverlays(ctx, ov, t);
+  ctx.shadowBlur = 0;
+  if (p.dim < 0.99) { ctx.fillStyle = 'rgba(0,0,0,' + (1 - p.dim).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+  if (ov.micCut) drawMicCut(ctx);
+  ctx.restore();
+}
+
+// 100 expressions shared with the web simulator
+const BASE = { eyeOpen: 1, eyeH: 1, eyeW: 1, lookX: 0, lookY: 0, mouthCurve: 0.35, mouthOpen: 0, mouthW: 1, cheek: 0, dim: 1, tilt: 0, asym: 0, bounce: 0, wavy: 0, roll: 0, y: 0, x: 0, eyeRot: 0, lidBottom: 0, lidTop: 0, angry: 0 };
+// 100 expressions: [name, label, group, eyes (L|R), mouth, params, effects, motion]
+const EXPR = [
+  ['happy', 'Happy', 'Joy', 'c', 'grin', { cheek: 0.8 }, [], ''],
+  ['smile', 'Smiling', 'Joy', 'o', 'smile', { lidBottom: 0.5, cheek: 0.45, eyeH: 0.96 }, [], ''],
+  ['laugh', 'Laughing', 'Joy', 'c', 'big', { cheek: 1, bounce: 1 }, [], 'hop'],
+  ['giggle', 'Giggling', 'Joy', 'c', 'open', { cheek: 0.7, bounce: 0.6 }, [], ''],
+  ['grin', 'Grinning', 'Joy', 'o', 'teeth', { lidBottom: 0.4, cheek: 0.5 }, [], ''],
+  ['beaming', 'Beaming', 'Joy', 'c', 'big', { cheek: 0.8 }, ['sparkle'], ''],
+  ['delighted', 'Delighted', 'Joy', 'o', 'big', { eyeH: 1.15, cheek: 0.6 }, ['sparkle'], 'hop'],
+  ['joyful', 'Joyful', 'Joy', 'c', 'big', { cheek: 0.9, bounce: 0.8 }, ['confetti'], ''],
+  ['proud', 'Proud', 'Joy', 'c', 'smirk', { roll: -5, y: -4 }, ['sparkle'], ''],
+  ['content', 'Content', 'Joy', 'u', 'ssmile', { cheek: 0.3 }, [], 'sway'],
+  ['relieved', 'Relieved', 'Joy', 'u', 'smile', {}, ['sweat'], ''],
+  ['excited', 'Excited', 'Joy', 's', 'big', { cheek: 0.7 }, ['sparkle'], 'bounce'],
+  ['love', 'Love', 'Love', 'h', 'smile', { cheek: 1 }, [], 'sway'],
+  ['adoring', 'Adoring', 'Love', 'h', 'grin', { cheek: 1 }, ['hearts'], 'sway'],
+  ['crush', 'Crush', 'Love', 'h', 'pout', { cheek: 1, roll: 6 }, [], ''],
+  ['kiss', 'Kiss', 'Love', 'u', 'kiss', { cheek: 0.8 }, ['hearts'], ''],
+  ['blushing', 'Blushing', 'Love', 'o', 'pout', { lidBottom: 0.45, cheek: 1, roll: 5, lookY: 0.3 }, [], ''],
+  ['shy', 'Shy', 'Love', 'd', 'ssmile', { cheek: 1, lookY: 0.6, lookX: -0.4, roll: -6 }, [], ''],
+  ['grateful', 'Grateful', 'Love', 'u', 'smile', { cheek: 0.5 }, ['sparkle'], 'nod'],
+  ['hug', 'Hug', 'Love', 'c', 'grin', { cheek: 0.9 }, ['hearts'], 'sway'],
+  ['neutral', 'Idle', 'Calm', 'o', 'base', {}, [], ''],
+  ['calm', 'Calm', 'Calm', 'o', 'ssmile', { lidTop: 0.35 }, [], ''],
+  ['serene', 'Serene', 'Calm', 'u', 'ssmile', {}, [], 'sway'],
+  ['peaceful', 'Peaceful', 'Calm', 'l', 'smile', {}, [], 'sway'],
+  ['relaxed', 'Relaxed', 'Calm', 'o', 'smile', { lidTop: 0.4, roll: 4 }, [], ''],
+  ['dreamy', 'Dreamy', 'Calm', 'o', 'ssmile', { lidTop: 0.3, lookY: -0.6, lookX: 0.3 }, ['sparkle'], 'sway'],
+  ['listening', 'Listening', 'Curious', 'o', 'base', { eyeH: 1.1, mouthCurve: 0.15, mouthW: 0.7, roll: 6, lookX: 0.12 }, [], ''],
+  ['curious', 'Curious', 'Curious', 'o', 'so', { eyeH: 1.12, roll: 9 }, [], ''],
+  ['interested', 'Interested', 'Curious', 'o', 'smile', { eyeH: 1.15, eyeW: 1.05 }, [], ''],
+  ['attentive', 'Attentive', 'Curious', 'o', 'flat', { eyeH: 1.18 }, [], ''],
+  ['intrigued', 'Intrigued', 'Curious', 'o', 'smirk', { asym: 1, roll: 5 }, [], ''],
+  ['hmm', 'Hmm', 'Curious', 'o', 'flat', { asym: 1, lookX: 0.4, lookY: -0.3, roll: -7 }, ['dots'], ''],
+  ['wondering', 'Wondering', 'Curious', 'o', 'so', { lookY: -0.6, lookX: 0.4 }, ['q'], ''],
+  ['peek', 'Peeking', 'Curious', 'p', 'smile', { lookX: 0.8 }, [], ''],
+  ['thinking', 'Thinking', 'Thinking', 'o', 'base', { eyeOpen: 0.85, lookX: 0.55, lookY: -0.75, mouthCurve: -0.05, mouthW: 0.55, roll: -6 }, ['dots'], ''],
+  ['pondering', 'Pondering', 'Thinking', 'o', 'flat', { lidTop: 0.4, lookY: -0.7, roll: -6 }, [], 'sway'],
+  ['idea', 'Idea', 'Thinking', 'o', 'big', { eyeH: 1.18 }, ['bulb'], 'hop'],
+  ['calculating', 'Calculating', 'Thinking', 'd', 'flat', {}, ['dots'], ''],
+  ['focused', 'Focused', 'Thinking', 'o', 'flat', { eyeOpen: 0.45 }, [], ''],
+  ['skeptical', 'Skeptical', 'Thinking', 'o', 'smirk', { lidTop: 0.45, asym: 1, roll: -4 }, [], ''],
+  ['surprised', 'Surprised', 'Surprise', 'o', 'o', { eyeH: 1.22, eyeW: 1.06, y: -5 }, [], 'hop'],
+  ['shocked', 'Shocked', 'Surprise', 'r', 'yawn', {}, ['ex'], 'hop'],
+  ['amazed', 'Amazed', 'Surprise', 'o', 'o', { eyeH: 1.2 }, ['sparkle'], ''],
+  ['confused', 'Confused', 'Surprise', 'o', 'wavy', { asym: 1, lookX: -0.3, roll: 9 }, ['q'], ''],
+  ['wow', 'Wow', 'Surprise', 's', 'o', {}, ['sparkle'], 'hop'],
+  ['startled', 'Startled', 'Surprise', 'r', 'zigzag', {}, ['ex'], 'tremble'],
+  ['sad', 'Sad', 'Sad', 'o', 'frown', { eyeOpen: 0.78, tilt: 1, eyeRot: 10, lookY: 0.4, y: 5, roll: -3 }, [], ''],
+  ['crying', 'Crying', 'Sad', 'o', 'frown', { tilt: 1, eyeRot: 10, eyeOpen: 0.7, y: 5 }, ['tear'], ''],
+  ['sobbing', 'Sobbing', 'Sad', 'u', 'zigzag', { y: 6 }, ['tear'], 'tremble'],
+  ['disappointed', 'Disappointed', 'Sad', 'o', 'sfrown', { lidTop: 0.45, tilt: 0.6, y: 6 }, [], ''],
+  ['lonely', 'Lonely', 'Sad', 'o', 'flat', { tilt: 1, eyeRot: 8, y: 6, lookY: 0.5 }, ['rain'], ''],
+  ['sorry', 'Sorry', 'Sad', 'o', 'pout', { tilt: 1, eyeRot: 10, roll: -7, lookY: 0.4 }, [], ''],
+  ['gloomy', 'Gloomy', 'Sad', 'o', 'frown', { lidTop: 0.5, y: 6 }, ['rain'], ''],
+  ['ouch', 'Ouch', 'Sad', 'ch', 'grimace', {}, ['ex'], 'shake'],
+  ['scared', 'Scared', 'Nervous', 'r', 'zigzag', { eyeH: 1.1 }, ['sweat'], 'tremble'],
+  ['nervous', 'Nervous', 'Nervous', 'o', 'zigzag', {}, ['sweat'], 'tremble'],
+  ['anxious', 'Anxious', 'Nervous', 'o', 'wavy', { tilt: 1, eyeRot: 8 }, ['sweat'], ''],
+  ['worried', 'Worried', 'Nervous', 'o', 'wavy', { tilt: 1, eyeRot: 10, lookY: 0.2 }, [], ''],
+  ['awkward', 'Awkward', 'Nervous', 'o', 'grimace', { lookX: 0.7 }, ['sweat'], ''],
+  ['panicked', 'Panicked', 'Nervous', 'r', 'yawn', {}, ['sweat', 'ex'], 'shake'],
+  ['embarrassed', 'Embarrassed', 'Nervous', 'u', 'grimace', { cheek: 1 }, ['sweat'], ''],
+  ['annoyed', 'Annoyed', 'Angry', 'o', 'flat', { lidTop: 0.4, angry: 0.6 }, [], ''],
+  ['angry', 'Angry', 'Angry', 'o', 'frown', { angry: 1, eyeRot: -8 }, ['vein'], ''],
+  ['furious', 'Furious', 'Angry', 'o', 'grimace', { angry: 1, eyeRot: -10 }, ['steam', 'vein'], 'tremble'],
+  ['grumpy', 'Grumpy', 'Angry', 'o', 'sfrown', { lidTop: 0.45, angry: 0.7 }, [], ''],
+  ['frustrated', 'Frustrated', 'Angry', 'ch', 'zigzag', {}, ['steam'], 'shake'],
+  ['pouting', 'Pouting', 'Angry', 'o', 'pout', { angry: 0.6, cheek: 0.6, roll: -5 }, [], ''],
+  ['disgusted', 'Disgusted', 'Meh', 'o', 'wavy', { eyeOpen: 0.45, angry: 0.4, roll: -5 }, [], ''],
+  ['bored', 'Bored', 'Meh', 'o', 'flat', { lidTop: 0.55, lookY: 0.3 }, [], ''],
+  ['unimpressed', 'Unimpressed', 'Meh', 'o', 'flat', { lidTop: 0.5, roll: -5 }, [], ''],
+  ['meh', 'Meh', 'Meh', 'l', 'wavy', {}, [], ''],
+  ['eyeroll', 'Eye roll', 'Meh', 'o', 'flat', { lookY: -1, lookX: 0.3, lidTop: 0.25 }, [], ''],
+  ['sleepy', 'Sleepy', 'Tired', 'u', 'so', { dim: 0.45, y: 6 }, ['z'], ''],
+  ['yawning', 'Yawning', 'Tired', 'u', 'yawn', {}, [], ''],
+  ['tired', 'Tired', 'Tired', 'o', 'flat', { lidTop: 0.55, dim: 0.85, y: 4 }, [], ''],
+  ['exhausted', 'Exhausted', 'Tired', 'l', 'wavy', { y: 7, dim: 0.8 }, ['sweat'], ''],
+  ['dizzy', 'Dizzy', 'Tired', 'sp', 'wavy', {}, ['dizzy'], 'sway'],
+  ['drowsy', 'Drowsy', 'Tired', 'o', 'so', { lidTop: 0.65, y: 5 }, ['z'], 'sway'],
+  ['wink', 'Wink', 'Playful', 'o|c', 'smile', { cheek: 0.5 }, [], ''],
+  ['playful', 'Playful', 'Playful', 'c', 'tongue', { cheek: 0.6, bounce: 0.5 }, [], ''],
+  ['cheeky', 'Cheeky', 'Playful', 'o|c', 'tongue', { roll: 5 }, [], ''],
+  ['silly', 'Silly', 'Playful', 'd|o', 'tongue', { asym: 1, roll: 8 }, [], 'sway'],
+  ['goofy', 'Goofy', 'Playful', 'o|d', 'tongue', { lookX: 0.3, bounce: 0.5 }, [], ''],
+  ['mischievous', 'Mischievous', 'Playful', 'o', 'smirk', { lidTop: 0.35, angry: 0.4 }, ['sparkle'], ''],
+  ['smug', 'Smug', 'Playful', 'o', 'smirk', { lidTop: 0.45, roll: -6 }, [], ''],
+  ['cool', 'Cool', 'Playful', 'o', 'smirk', {}, ['shades'], ''],
+  ['hello', 'Hello', 'Social', 'c', 'big', { cheek: 0.7 }, ['sparkle'], 'hop'],
+  ['goodbye', 'Goodbye', 'Social', 'c', 'smile', { cheek: 0.5 }, [], 'sway'],
+  ['yes', 'Yes', 'Social', 'o', 'smile', { lidBottom: 0.3 }, [], 'nod'],
+  ['no', 'No', 'Social', 'o', 'flat', {}, [], 'shake'],
+  ['agree', 'Agree', 'Social', 'u', 'smile', {}, [], 'nod'],
+  ['thanks', 'Thanks', 'Social', 'u', 'smile', { cheek: 0.6 }, ['hearts'], 'nod'],
+  ['time', 'Telling the time', 'Status', 't', 'base', { mouthCurve: 0.5 }, [], ''],
+  ['timer', 'Timer', 'Status', 'o', 'smile', {}, [], ''],
+  ['music', 'Music', 'Status', 'u', 'smile', {}, ['notes'], 'sway'],
+  ['sunny', 'Sunny', 'Status', 'c', 'smile', {}, ['sun'], ''],
+  ['rainy', 'Rainy', 'Status', 'o', 'flat', {}, ['rain'], ''],
+  ['cold', 'Cold', 'Status', 'o', 'zigzag', {}, ['snow'], 'tremble'],
+  ['hot', 'Hot', 'Status', 'o', 'tongue', { lidTop: 0.4 }, ['sweat', 'sun'], ''],
+  ['error', 'Error', 'Status', 'x', 'flat', {}, ['ex'], 'shake']
+];
+const EYES = { o: 'oval', c: 'crescent', u: 'closed', l: 'line', x: 'x', s: 'star', sp: 'spiral', h: 'heart', d: 'dot', r: 'ring', ch: 'chev', p: 'pupil', t: 'digits' };
+const MOUTHS = { base: {}, smile: { mouthCurve: 0.8 }, ssmile: { mouthCurve: 0.45, mouthW: 0.6 }, grin: { mouthCurve: 0.95, mouthOpen: 0.28 }, big: { mouthCurve: 0.9, mouthOpen: 0.75 }, open: { mouthCurve: 0.35, mouthOpen: 0.5 }, frown: { mouthCurve: -0.75, mouthW: 0.8 }, sfrown: { mouthCurve: -0.4, mouthW: 0.6 }, flat: { mouthCurve: 0, mouthW: 0.8 }, o: { mouthOpen: 0.7, mouthW: 0.5, mouthCurve: 0 }, so: { mouthOpen: 0.35, mouthW: 0.4, mouthCurve: 0 }, wavy: { wavy: 1, mouthCurve: 0, mouthW: 0.75 } };
+const PRESETS = {}, GROUPS = [];
+const LABELS = {};
+EXPR.forEach(function (r) {
+  const pr = Object.assign({}, MOUTHS[r[4]] || {}, r[5]);
+  pr.shape = r[3].indexOf('|') >= 0 ? r[3].split('|').map(function (e) { return EYES[e]; }) : EYES[r[3]];
+  pr.mouth = MOUTHS[r[4]] ? '' : r[4]; pr.fx = r[6]; pr.anim = r[7];
+  PRESETS[r[0]] = pr; LABELS[r[0]] = r[1];
+  let g = null; GROUPS.forEach(function (x) { if (x.name === r[2]) g = x; });
+  if (!g) { g = { name: r[2], items: [] }; GROUPS.push(g); }
+  g.items.push(r[0]);
+});
+const EXPR_NAMES = Object.keys(PRESETS).filter(function (n) { return n !== 'time' && n !== 'timer'; }).join(', ');
+
+// ---------- Moon's eye: the laptop camera ----------
+// Face tracking runs here, in the browser (MediaPipe Face Landmarker, ~15 times a second): it moves Moon's
+// gaze, notices when someone arrives, a smile or a blink. Nothing leaves the laptop except one still,
+// taken when you finish speaking (or when someone arrives), which goes to the Moon server for Face ID
+// and to Claude so Moon can see what you show it.
+// The public demo waits for the visitor to turn the camera on.
+const cam = { want: !window.MOON_DEMO, stream: null, video: null, lm: null, tracking: false, err: '', faces: 0, present: false,
+  x: 0.5, y: 0.45, size: 0, smile: 0, blink: 0, seenAt: 0, presentSince: 0, awaySince: -1e9, arrivalDue: false,
+  sitSince: 0, jawSince: 0, yawned: false,
+  lastVideoT: -1, who: null, whoScore: 0, preview: true, onArrive: null, onBlink: null, onYawn: null };
+const snapCv = document.createElement('canvas'); snapCv.width = 512; snapCv.height = 384;
+
+function camUi() {
+  const lens = document.getElementById('lens'), box = document.getElementById('cambox');
+  if (lens) lens.classList.toggle('on', !!cam.stream);
+  if (box) box.hidden = !cam.stream || !cam.preview;
+}
+async function camStart() {
+  if (cam.stream || !cam.want) return;
+  try {
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+  } catch (e) { cam.err = 'camera blocked or missing'; camUi(); if (cam.onError) cam.onError(e); return; }
+  cam.err = '';
+  cam.video = document.getElementById('camv');
+  cam.video.muted = true; cam.video.playsInline = true; cam.video.srcObject = cam.stream;
+  try { await cam.video.play(); } catch (e) { /* starts on the next user gesture */ }
+  camUi();
+  if (!cam.lm) {
+    try {
+      const mp = await import('./vendor/vision_bundle.mjs');
+      const files = await mp.FilesetResolver.forVisionTasks('./vendor/wasm');
+      const opts = function (d) { return { baseOptions: { modelAssetPath: './vendor/face_landmarker.task', delegate: d }, runningMode: 'VIDEO', numFaces: 2, outputFaceBlendshapes: true }; };
+      try { cam.lm = await mp.FaceLandmarker.createFromOptions(files, opts('GPU')); }
+      catch (e) { cam.lm = await mp.FaceLandmarker.createFromOptions(files, opts('CPU')); }
+    } catch (e) { cam.err = 'face tracker failed to load'; console.warn('face tracker', e); }
+  }
+  cam.tracking = !!cam.lm;
+  camTick();
+}
+function camStop() {
+  if (cam.stream) cam.stream.getTracks().forEach(function (t) { t.stop(); });
+  cam.stream = null; cam.present = false; cam.faces = 0; cam.tracking = false;
+  if (cam.video) cam.video.srcObject = null;
+  camUi();
+}
+function camTick() {
+  if (!cam.stream) return;
+  const v = cam.video, now = performance.now();
+  if (cam.lm && v.readyState >= 2 && v.currentTime !== cam.lastVideoT) {
+    cam.lastVideoT = v.currentTime;
+    let r = null;
+    try { r = cam.lm.detectForVideo(v, now); } catch (e) { r = null; }
+    if (r) camSense(r, now);
+  }
+  setTimeout(camTick, 66);
+}
+function blend(r, i, name) {
+  const b = r.faceBlendshapes && r.faceBlendshapes[i];
+  if (!b) return 0;
+  for (const c of b.categories) if (c.categoryName === name) return c.score;
+  return 0;
+}
+function camSense(r, now) {
+  const lms = r.faceLandmarks || [];
+  let best = -1, bx = 0, by = 0, bs = 0;
+  lms.forEach(function (pts, i) {
+    let x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+    for (const p of pts) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+    if (x1 - x0 > bs) { bs = x1 - x0; bx = (x0 + x1) / 2; by = (y0 + y1) / 2; best = i; }
+  });
+  cam.faces = lms.length;
+  const here = best >= 0 && bs > 0.07;      // a face big enough to be talking to Moon (roughly within 2 m)
+  if (here) {
+    if (!cam.present) {
+      cam.present = true; cam.presentSince = now;
+      cam.arrivalDue = now - cam.awaySince > 30000;      // a new visit, not a glance away
+      if (now - cam.awaySince > 180000) cam.sitSince = now;   // a new sitting: away for 3 minutes or more
+    }
+    cam.seenAt = now;
+    cam.x += (bx - cam.x) * 0.45; cam.y += (by - cam.y) * 0.45; cam.size += (bs - cam.size) * 0.3;
+    cam.smile = (blend(r, best, 'mouthSmileLeft') + blend(r, best, 'mouthSmileRight')) / 2;
+    const bl = (blend(r, best, 'eyeBlinkLeft') + blend(r, best, 'eyeBlinkRight')) / 2;
+    if (bl > 0.55 && cam.blink <= 0.55 && cam.onBlink) cam.onBlink();
+    cam.blink = bl;
+    // A yawn: the jaw held wide open for over a second (talking opens it in short bursts).
+    const jaw = blend(r, best, 'jawOpen');
+    if (jaw > 0.5) {
+      if (!cam.jawSince) cam.jawSince = now;
+      else if (!cam.yawned && now - cam.jawSince > 1200) { cam.yawned = true; if (cam.onYawn) cam.onYawn(); }
+    } else if (jaw < 0.3) { cam.jawSince = 0; cam.yawned = false; }
+    if (cam.arrivalDue && now - cam.presentSince > 1000) { cam.arrivalDue = false; if (cam.onArrive) cam.onArrive(); }
+  } else if (cam.present && now - cam.seenAt > 1500) {
+    cam.present = false; cam.awaySince = now; cam.smile = 0; cam.arrivalDue = false;
+  }
+}
+// One still for the server: unmirrored, 512 x 384 JPEG, base64 without the data: prefix.
+function camSnapshot() {
+  const v = cam.video;
+  if (!cam.stream || !v || v.readyState < 2) return null;
+  snapCv.width = 512; snapCv.height = Math.round(512 * (v.videoHeight || 384) / (v.videoWidth || 512));
+  const c = snapCv.getContext('2d');
+  c.drawImage(v, 0, 0, snapCv.width, snapCv.height);
+  return snapCv.toDataURL('image/jpeg', 0.72).split(',')[1];
+}
+
+// ---------- Moon OS device emulator: real mic and speaker, AI on titan through an SSH tunnel ----------
+// The public demo page sets window.MOON_DEMO and window.MOON_WS before this script runs.
+const DEMO = !!window.MOON_DEMO;
+let WS_URL = window.MOON_WS || 'ws://127.0.0.1:8765';
+window.MOON_API = window.MOON_API || '';
+// A page hosted elsewhere (GitHub Pages) reads the Moon server's current address from a small JSON file before
+// every connection, so a server that moved is found again on the next retry.
+async function findServer() {
+  if (!window.MOON_BACKEND) return true;
+  try {
+    const r = await fetch(window.MOON_BACKEND + '?t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    if (j && typeof j.api === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(j.api)) {
+      window.MOON_API = j.api; WS_URL = j.api.replace(/^https:/, 'wss:') + '/ws';
+      return true;
+    }
+  } catch (e) { /* offline or the file is being updated: retry */ }
+  return false;
+}
+const $ = function (id) { return document.getElementById(id); };
+const ui = { cv: $('face'), glass: $('glass'), state: $('state'), cap: $('cap'), heard: $('heard'), hud: $('hud') };
+const STATE_TEXT = { boot: ['Connecting…', 'Đang kết nối…'], idle: ['Tap Moon or press Space to talk', 'Chạm vào Moon hoặc bấm Space để nói'],
+  listen: ['Listening…', 'Đang nghe…'], think: ['Thinking…', 'Đang nghĩ…'], speak: ['Speaking', 'Đang nói'],
+  sleep: ['Asleep · mic off', 'Đang ngủ · mic tắt'], offline: ['Server offline, retrying…', 'Mất kết nối, đang thử lại…'],
+  busy: ['Moon is busy, retrying soon…', 'Moon đang bận, lát nữa thử lại…'] };
+const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// The demo page listens to these: state changes, what Moon heard and said, Face ID events.
+function emit(type, detail) { try { window.dispatchEvent(new CustomEvent('moon', { detail: Object.assign({ type: type }, detail || {}) })); } catch (e) { /* old browser */ } }
+
+let lang = window.MOON_LANG === 'vi' ? 'vi' : 'en', conversation = true, pendingSleep = false, lastByVoice = false;
+let cur = Object.assign({}, BASE), tgt = Object.assign({}, BASE), vel = {};
+Object.keys(BASE).forEach(function (k) { vel[k] = 0; });
+let shape = 'oval', mouthShape = '', fx = [], anim = '', animStart = 0, emotion = 'neutral', state = 'boot';
+const ov = { think: false, z: false, listen: false, level: 0, timer: null, weather: null, ac: null, notes: 0, heart: 0, clock: null, clockUntil: 0, micCut: false, fx: [] };
+function impulse(k, v) { vel[k] = (vel[k] || 0) + v; }
+
+function express(name) {
+  const pr = PRESETS[name] || PRESETS.neutral;
+  const next = Object.assign({}, BASE);
+  Object.keys(pr).forEach(function (k) { if (typeof pr[k] === 'number') next[k] = pr[k]; });
+  tgt = next;
+  const prev = String(shape);
+  shape = pr.shape || 'oval'; mouthShape = pr.mouth || ''; fx = pr.fx || []; anim = pr.anim || ''; animStart = performance.now();
+  if (name !== emotion) { impulse('eyeH', -2.2); if (prev !== String(shape)) impulse('eyeW', 1.5); }
+  if (anim === 'hop' && !reduce) { impulse('y', 45); setTimeout(function () { impulse('y', -160); }, 90); }
+  emotion = name;
+}
+function setState(s) {
+  state = s; document.body.dataset.state = s; quietSince = performance.now();
+  ui.state.textContent = STATE_TEXT[s] ? STATE_TEXT[s][lang === 'en' ? 0 : 1] : s;
+  ov.listen = s === 'listen'; ov.think = s === 'think';
+  if (s === 'listen') express('listening');
+  else if (s === 'think') express('thinking');
+  emit('state', { state: s });
+}
+const say = function (en, vi) { return lang === 'en' ? en : vi; };
+
+// ---------- Sound out: 24 kHz PCM from the server, scheduled gap-free; the mouth follows its loudness ----------
+let outCtx = null, outGain = null, analyser = null, playEnd = 0, outRate = 24000, gotAudio = false, tFirstAudio = 0, tEndSpeech = 0;
+// Lip tracks: the server sends one per sentence just before its audio; it is pinned to the moment that audio starts.
+let lipTracks = [], pendingLip = null;
+const LIP_LEAD = 0.04;   // lips move a frame or two ahead of the sound, as in hand animation
+function lipAt(time) {
+  for (let i = 0; i < lipTracks.length; i++) {
+    const tr = lipTracks[i], f = (time - tr.start) * tr.fps;
+    if (f < 0 || f >= tr.n - 1) continue;
+    const a = Math.floor(f), w = f - a, v = tr.v, out = {};
+    ['open', 'wide', 'round', 'teeth'].forEach(function (k, j) {
+      const x0 = parseInt(v[a * 4 + j], 16) / 15, x1 = parseInt(v[(a + 1) * 4 + j], 16) / 15;
+      out[k] = x0 + (x1 - x0) * w;
+    });
+    return out;
+  }
+  return null;
+}
+function ensureOut() {
+  if (!outCtx) {
+    outCtx = new AudioContext();
+    analyser = outCtx.createAnalyser(); analyser.fftSize = 512; analyser.connect(outCtx.destination);
+    outGain = outCtx.createGain(); outGain.connect(analyser);
+  }
+  if (outCtx.state === 'suspended') outCtx.resume();
+}
+function playPCM(buf) {
+  ensureOut();
+  const i16 = new Int16Array(buf); if (!i16.length) return;
+  const f = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+  const ab = outCtx.createBuffer(1, f.length, outRate); ab.copyToChannel(f, 0);
+  const src = outCtx.createBufferSource(); src.buffer = ab; src.connect(outGain);
+  const t = Math.max(outCtx.currentTime + 0.03, playEnd); src.start(t); playEnd = t + ab.duration;
+  if (pendingLip) { pendingLip.start = t; lipTracks.push(pendingLip); pendingLip = null; }
+  lipTracks = lipTracks.filter(function (tr) { return tr.start + tr.n / tr.fps > outCtx.currentTime - 1; });
+  if (!gotAudio) { gotAudio = true; tFirstAudio = performance.now() + (t - outCtx.currentTime) * 1000; }
+}
+function stopPlayback() {
+  if (!outCtx) return;
+  outGain.disconnect(); outGain = outCtx.createGain(); outGain.connect(analyser); playEnd = 0; lipTracks = []; pendingLip = null;
+}
+const levelBuf = new Float32Array(512);
+function outLevel() {
+  if (!analyser) return 0;
+  analyser.getFloatTimeDomainData(levelBuf);
+  let s = 0; for (let i = 0; i < levelBuf.length; i++) s += levelBuf[i] * levelBuf[i];
+  return Math.sqrt(s / levelBuf.length);
+}
+function tone(f, t0, d, vol) {
+  const o = outCtx.createOscillator(), g = outCtx.createGain();
+  o.type = 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(outCtx.destination); o.start(t0); o.stop(t0 + d + 0.05);
+}
+function earcon(kind) {
+  ensureOut(); const t = outCtx.currentTime;
+  if (kind === 'listen') { tone(660, t, 0.18, 0.06); tone(990, t + 0.09, 0.24, 0.06); }
+  else if (kind === 'got') tone(880, t, 0.2, 0.05);
+  else if (kind === 'miss') { tone(520, t, 0.2, 0.05); tone(390, t + 0.12, 0.26, 0.05); }
+  else if (kind === 'alarm') [880, 660, 880, 660, 1046].forEach(function (fq, i) { tone(fq, t + i * 0.14, 0.35, 0.1); });
+}
+
+// ---------- Sound in: 16 kHz mic, a simple energy detector decides when you have finished ----------
+let micStream = null, inCtx = null, recording = false, heard = false, silentMs = 0, speechMs = 0, listenAt = 0, noise = 0.01, rsPos = 0;
+async function ensureMic() {
+  if (micStream) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    ui.cap.textContent = say('This browser has no microphone access here. You can type to Moon instead.', 'Trình duyệt này không cho dùng micro. Bạn có thể gõ chữ cho Moon.');
+    return false;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch (e) {
+    ui.cap.textContent = say('The microphone is blocked. Allow it for this page, then try again.', 'Micro đang bị chặn. Bạn cho phép micro cho trang này rồi thử lại nhé.');
+    emit('mic', { ok: false });
+    return false;
+  }
+  // Chrome resamples the mic to 16 kHz itself; Firefox and Safari refuse, so there we take the native rate and downsample.
+  let src = null;
+  if (!window.MOON_FORCE_RESAMPLE) {
+    try { inCtx = new AudioContext({ sampleRate: 16000 }); src = inCtx.createMediaStreamSource(micStream); }
+    catch (e) { if (inCtx) inCtx.close(); inCtx = null; src = null; }
+  }
+  if (!src) { inCtx = new AudioContext(); src = inCtx.createMediaStreamSource(micStream); }
+  const proc = inCtx.createScriptProcessor(inCtx.sampleRate > 16000 ? 4096 : 1024, 1, 1);
+  src.connect(proc); proc.connect(inCtx.destination);
+  proc.onaudioprocess = onMic;
+  emit('mic', { ok: true, rate: inCtx.sampleRate });
+  return true;
+}
+// Box-filter downsampling to 16 kHz (averaging also keeps most aliasing out of the speech band).
+function to16k(x) {
+  const r = inCtx.sampleRate / 16000;
+  if (Math.abs(r - 1) < 1e-6) return x;
+  const n = Math.max(0, Math.floor((x.length - rsPos) / r)), out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, Math.floor(rsPos + i * r)), b = Math.min(x.length, Math.max(a + 1, Math.floor(rsPos + (i + 1) * r)));
+    let s = 0; for (let j = a; j < b; j++) s += x[j];
+    out[i] = s / (b - a);
+  }
+  rsPos = rsPos + n * r - x.length;
+  return out;
+}
+function onMic(e) {
+  const x = to16k(e.inputBuffer.getChannelData(0));
+  if (!x.length) return;
+  let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i];
+  const rms = Math.sqrt(s / x.length), dt = x.length / 16000 * 1000;
+  if (!recording) { noise = noise * 0.95 + rms * 0.05; return; }
+  ov.level = Math.min(1, rms * 14);
+  const i16 = new Int16Array(x.length);
+  for (let i = 0; i < x.length; i++) { const v = Math.max(-1, Math.min(1, x[i])); i16[i] = v < 0 ? v * 32768 : v * 32767; }
+  if (ws && ws.readyState === 1) ws.send(i16.buffer);
+  const th = Math.max(0.012, noise * 3.2);
+  if (rms > th) { speechMs += dt; silentMs = 0; if (speechMs > 200 && !heard) { heard = true; impulse('y', 60); } }
+  else silentMs += dt;
+  const since = performance.now() - listenAt;
+  if (heard && silentMs > 850) endListening();
+  else if (!heard && since > 7000) cancelListening();
+  else if (since > 20000) endListening();
+}
+async function startListening() {
+  ensureOut();
+  if (state === 'sleep') { wake(); return; }
+  if (recording) { endListening(); return; }
+  if (state === 'think') return;
+  if (state === 'speak') stopPlayback();
+  if (!await ensureMic()) return;
+  if (inCtx.state === 'suspended') inCtx.resume();
+  if (!ws || ws.readyState !== 1) { ui.cap.textContent = 'Not connected to the Moon server yet.'; return; }
+  recording = true; heard = false; silentMs = 0; speechMs = 0; listenAt = performance.now();
+  ws.send(JSON.stringify({ type: 'start', lang: lang }));
+  setState('listen'); earcon('listen'); ui.heard.textContent = ''; ui.cap.textContent = say('Listening…', 'Moon đang nghe…');
+}
+function endListening() {
+  if (!recording) return;
+  recording = false; tEndSpeech = performance.now(); gotAudio = false; lastByVoice = true; answerListen = false; userSpoke();
+  ws.send(JSON.stringify({ type: 'end', image: camSnapshot() })); earcon('got'); setState('think');
+}
+function cancelListening() {
+  if (!recording) return;
+  recording = false; ws.send(JSON.stringify({ type: 'cancel' }));
+  // After Moon asked something nobody answered, just stop listening, without a "missed you" sound.
+  if (answerListen) { answerListen = false; setState('idle'); express('neutral'); ui.cap.textContent = capBefore; return; }
+  earcon('miss');
+  setState('idle'); express('neutral'); ui.cap.textContent = say('Tap me or press Space to talk.', 'Chạm vào Moon hoặc bấm Space để nói.');
+}
+
+// ---------- Link to the server ----------
+let ws = null, brainName = '', lastMs = null, fps = 0, faceIdOn = false, noteText = '', noteUntil = 0, retryMs = 2000, wasBusy = false;
+function note(t) { noteText = t; noteUntil = performance.now() + 6000; }
+const HELLO = DEMO ? ["Hi, I'm Moon! Tap the mic, or type, and talk to me.", 'Chào bạn, mình là Moon! Bấm micro hoặc gõ chữ để nói chuyện với mình nhé.']
+  : ['Hi, I am Moon. Press Space and talk to me.', 'Chào bạn, mình là Moon. Bấm Space rồi nói nhé.'];
+async function connect() {
+  wasBusy = false;
+  if (!await findServer()) {
+    if (state !== 'sleep') setState('offline');
+    setTimeout(connect, retryMs); retryMs = Math.min(15000, retryMs * 1.5);
+    emit('link', { up: false, busy: false });
+    return;
+  }
+  ws = new WebSocket(WS_URL); ws.binaryType = 'arraybuffer';
+  ws.onopen = function () {
+    ws.send(JSON.stringify({ type: 'hello', tz: -new Date().getTimezoneOffset() }));
+  };
+  ws.onclose = function () {
+    recording = false;
+    if (state !== 'sleep') setState(wasBusy ? 'busy' : 'offline');
+    setTimeout(connect, wasBusy ? 20000 : retryMs); retryMs = Math.min(15000, retryMs * 1.5);
+    emit('link', { up: false, busy: wasBusy });
+  };
+  ws.onmessage = function (ev) {
+    if (typeof ev.data !== 'string') { if (state !== 'sleep') { if (state !== 'speak') setState('speak'); playPCM(ev.data); } return; }
+    handle(JSON.parse(ev.data));
+  };
+}
+// Cloudflare drops a WebSocket after ~100 s of silence; a tiny ping keeps an idle visit connected.
+setInterval(function () { if (ws && ws.readyState === 1) ws.send('{"type":"ping"}'); }, 25000);
+function handle(m) {
+  if (m.type === 'hello') {
+    retryMs = 2000;
+    brainName = m.brain + ' · ASR ' + m.asr + ' · voice ' + m.voices[lang]; faceIdOn = !!m.faceid; hud();
+    if (state === 'boot' || state === 'offline' || state === 'busy') { setState('idle'); express('hello'); ui.cap.textContent = say(HELLO[0], HELLO[1]); setTimeout(function () { if (state === 'idle' && emotion === 'hello') express('neutral'); }, 2600); }
+    emit('link', { up: true, brain: m.brain, faceid: !!m.faceid });
+  } else if (m.type === 'busy') { wasBusy = true; ui.cap.textContent = say('Lots of people are talking to Moon right now. Trying again in a moment…', 'Đang có nhiều người nói chuyện với Moon. Lát nữa Moon thử kết nối lại nhé…'); }
+  else if (m.type === 'notice') emit('notice', { kind: m.kind });
+  else if (m.type === 'heard') {
+    ui.heard.textContent = m.text ? '“' + m.text + '”' : '';
+    emit('heard', { text: m.text || '', voice: lastByVoice });
+    if (!m.text) { setState('idle'); express('confused'); earcon('miss'); ui.cap.textContent = say("Sorry, I didn't catch that.", 'Moon chưa nghe rõ ạ.'); }
+  } else if (m.type === 'reply') {
+    ui.cap.textContent = m.say; lastMs = m.ms; doAction(m.action);
+    express(m.action && m.action.type === 'time' ? 'time' : (PRESETS[m.emotion] ? m.emotion : 'smile'));
+    if (m.event) { nudgeAt = 0; opener = { kind: m.event, at: 0 }; lastByVoice = false; if (m.event !== 'timer') nudges++; }
+    emit('reply', { say: m.say, emotion: m.emotion, action: m.action, note: m.note, who: m.who, ms: m.ms, event: m.event || null });
+  } else if (m.type === 'quiet') {
+    nudgeAt = 0;
+    if (m.reason === 'visit_cap' || m.reason === 'limit') spent = true;
+    if (state === 'think') { setState('idle'); express('neutral'); ui.cap.textContent = capBefore; }
+    emit('quiet', { reason: m.reason });
+  } else if (m.type === 'lips') { pendingLip = { fps: m.fps || 50, n: m.n || 0, v: m.v || '', start: 0 }; }
+  else if (m.type === 'seen') {
+    const was = cam.who; cam.who = m.who || null;
+    cam.whoScore = m.faces && m.faces[0] ? m.faces[0].score : 0;
+    if (cam.who && cam.who !== was && state === 'idle') { express('happy'); ov.heart = performance.now() + 1500; }
+    hud(); emit('seen', { who: cam.who, faces: (m.faces || []).length, camera: !!m.camera });
+  } else if (m.type === 'faceid') {
+    if (m.event === 'remembered') { cam.who = m.name; cam.whoScore = null; ov.heart = performance.now() + 3500; note('remembered ' + m.name); }
+    else if (m.event === 'forgotten') { cam.who = null; note('forgot ' + m.name); }
+    else note('no single clear face to remember');
+    hud(); emit('faceid', { event: m.event, name: m.name });
+  } else if (m.type === 'audio_start') { outRate = m.rate || 24000; ensureOut(); }
+  else if (m.type === 'audio_end') {
+    lastMs = m.ms; hud();
+    emit('done', { ms: m.ms, e2e: gotAudio && tEndSpeech ? Math.round(tFirstAudio - tEndSpeech) : null });
+    const left = Math.max(0, (playEnd - (outCtx ? outCtx.currentTime : 0)) * 1000);
+    setTimeout(afterSpeak, left + 200);
+  }
+}
+function afterSpeak() {
+  if (state !== 'speak' && state !== 'think') return;
+  if (pendingSleep) { pendingSleep = false; goSleep(); return; }
+  setState('idle');
+  setTimeout(function () { if (state === 'idle' && emotion !== 'time') express('neutral'); }, 2500);
+  // Follow-up turn without pressing anything; ends by itself after 7 s of quiet. Only after a spoken turn
+  // (typing stays typing), or after Moon asked something if the mic is already allowed (never a surprise
+  // permission prompt), and skipped when the camera sees nobody.
+  if (opener) opener.at = performance.now();
+  const answer = !!(opener && opener.kind !== 'timer' && micStream);
+  if (conversation && (lastByVoice || answer) && (!cam.tracking || cam.present)) {
+    answerListen = !lastByVoice; if (answerListen) capBefore = ui.cap.textContent;   // shown again if nobody answers
+    startListening();
+  }
+}
+function doAction(a) {
+  const now = performance.now();
+  if (!a || !a.type || a.type === 'none') return;
+  if (a.type === 'timer') { const sec = Math.max(3, Math.min(3600, Number(a.seconds) || 60)); ov.timer = { end: now + sec * 1000, total: sec * 1000, label: String(a.label || '').slice(0, 18) }; }
+  else if (a.type === 'time') { const d = new Date(); ov.clock = [String(d.getHours()).padStart(2, '0'), String(d.getMinutes()).padStart(2, '0')]; ov.clockUntil = now + 6500; }
+  else if (a.type === 'weather') ov.weather = { temp: 22, until: now + 8000 };
+  else if (a.type === 'ac') ov.ac = { on: a.on !== false, temp: Math.max(16, Math.min(30, Number(a.temp) || 26)), until: now + 4500 };
+  else if (a.type === 'music') ov.notes = now + 7000;
+  else if (a.type === 'sleep') pendingSleep = true;
+}
+function goSleep() {
+  recording = false; if (micStream) micStream.getTracks().forEach(function (t) { t.enabled = false; }); camStop();
+  ov.z = true; ov.micCut = true; setState('sleep'); express('sleepy'); ui.cap.textContent = say('Moon is asleep. Mic and camera are off.', 'Moon đang ngủ. Mic và camera đã tắt.');
+  emit('sleep', { asleep: true });
+}
+function wake() {
+  if (micStream) micStream.getTracks().forEach(function (t) { t.enabled = true; });
+  ov.z = false; ov.micCut = false; setState(ws && ws.readyState === 1 ? 'idle' : 'offline'); express('surprised'); camStart();
+  ui.cap.textContent = say("I'm awake!", 'Moon dậy rồi!');
+  setTimeout(function () { if (state === 'idle') express('happy'); }, 600);
+  emit('sleep', { asleep: false });
+}
+
+function span(text, bold) { const s = document.createElement(bold ? 'b' : 'span'); s.textContent = text; return s; }
+function hud() {
+  const h = ui.hud; h.textContent = '';
+  h.append(span('Server: '), span(ws && ws.readyState === 1 ? 'connected' : 'offline', true), span(' · ' + (brainName || '…')), document.createElement('br'));
+  const camText = !cam.want ? (DEMO ? 'off' : 'off (V turns it on)') : cam.err ? cam.err : !cam.stream ? 'starting…' :
+    (cam.tracking ? (cam.present ? 'tracking ' + cam.faces + (cam.faces === 1 ? ' face' : ' faces') : 'nobody in view') : 'on, tracker loading…');
+  h.append(span('Camera: '), span(camText, true), span(' · Face ID: '),
+    span(!faceIdOn ? 'off' : cam.who ? cam.who + (cam.whoScore == null ? ' (just remembered)' : ' (' + Number(cam.whoScore).toFixed(2) + ')') : 'no one known', true));
+  if (noteText && performance.now() < noteUntil) h.append(span(' · ' + noteText));
+  h.append(document.createElement('br'));
+  if (lastMs) {
+    const e2e = gotAudio && tEndSpeech ? Math.round(tFirstAudio - tEndSpeech) : null;
+    h.append(span('Hearing '), span((lastMs.asr || 0) + ' ms', true), span(' · thinking '), span((lastMs.llm || 0) + ' ms', true),
+      span(' (' + (lastMs.brain || '') + ') · voice '), span((lastMs.tts_first || 0) + ' ms', true), document.createElement('br'),
+      span('You stop talking → Moon starts talking: '), span(e2e !== null ? e2e + ' ms' : '—', true), span(' · ' + fps + ' fps · ' + (lang === 'en' ? 'English' : 'Tiếng Việt') + (conversation ? ' · conversation on' : '') + (lastLipOk ? ' · lips from words' : '')));
+  } else {
+    h.append(span(fps + ' fps · ' + (lang === 'en' ? 'English' : 'Tiếng Việt') + (conversation ? ' · conversation on' : ' · conversation off')));
+  }
+  h.append(document.createElement('br'), span('Speaks first: '), span(!initiative ? 'off' : spent ? 'done for this visit' : ignored >= 3 ? 'waiting for you' : 'on', true),
+    span(nudges ? ' · ' + nudges + ' so far' : '') , span(ignored && ignored < 3 ? ' · ' + ignored + ' unanswered' : ''));
+}
+
+// ---------- Face loop (spring physics) ----------
+const ctx = ui.cv.getContext('2d');
+(function fit() { const dpr = Math.min(2, window.devicePixelRatio || 1); ui.cv.width = W * dpr; ui.cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); })();
+let last = performance.now(), nextBlink = last + 2500, blinkAt = -1e9, nextLook = last + 3000, frames = 0, fpsAt = last;
+let smileFrom = 0, smileBackUntil = 0, lastLipOk = false;
+// Blink with you now and then: people warm to faces that blink in step with them.
+cam.onBlink = function () {
+  const now = performance.now();
+  if (shape === 'oval' && Math.random() < 0.5 && now - blinkAt > 900) setTimeout(function () { blinkAt = performance.now(); }, 120 + Math.random() * 180);
+};
+// Someone came back after a while: Moon notices at once; the server decides whether to say hello.
+cam.onArrive = function () {
+  if (state !== 'idle' || recording || !ws || ws.readyState !== 1) return;
+  impulse('eyeH', 3.2); impulse('y', -40);
+  ws.send(JSON.stringify({ type: 'arrive', image: camSnapshot() }));
+};
+function frame(now) {
+  const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000)); last = now;
+  const t = now / 1000;
+  frames++; if (now - fpsAt > 1000) { fps = frames; frames = 0; fpsAt = now; hud(); }
+  for (const k in tgt) { const a = (tgt[k] - cur[k]) * 170 - vel[k] * 22; vel[k] += a * dt; cur[k] += vel[k] * dt; }
+  const p = Object.assign({}, cur);
+  const talking = state === 'speak';
+  p.mouth = talking ? '' : mouthShape; ov.fx = fx;
+  if (!reduce) {
+    const ae = (now - animStart) / 1000;
+    if (anim === 'sway') p.roll += Math.sin(t * 1.8) * 5;
+    if (anim === 'tremble') { p.x += Math.sin(t * 61) * 1.2; p.y += Math.cos(t * 53) * 0.8; }
+    if (anim === 'shake' && ae < 1.4) p.x += Math.sin(ae * 22) * 7 * (1 - ae / 1.4);
+    if (anim === 'nod' && ae < 1.4) p.y += Math.sin(ae * 14) * 6 * (1 - ae / 1.4);
+    if (anim === 'bounce') p.bounce = Math.max(p.bounce, 0.8);
+    const sv = clamp(-vel.y * 0.0012, -0.16, 0.16); p.eyeH *= 1 + sv; p.eyeW *= 1 - sv * 0.6;
+    p.y += Math.sin(t * 1.6) * (state === 'sleep' ? 2.4 : 1.1);
+    if (state === 'idle' || state === 'listen') p.roll += Math.sin(t * 0.7) * 1.4;
+    if (state === 'think') { p.lookX = 0.55 * Math.sin(t * 1.3); p.roll += Math.sin(t * 1.3) * 3; }
+    if (state === 'listen') { p.eyeH *= 1 + 0.08 * ov.level; p.eyeW *= 1 + 0.04 * ov.level; }
+  }
+  if (shape === 'oval' && now > nextBlink) { blinkAt = now; nextBlink = now + (Math.random() < 0.2 ? 260 : 2200 + Math.random() * 4200); }
+  const b = (now - blinkAt) / 190; if (b < 1 && shape === 'oval') p.eyeOpen *= 1 - 0.94 * Math.sin(b * Math.PI);
+  ov.talk = null;
+  if (talking && outCtx) {
+    // Lip-sync: the shape track of the sentence being heard right now (open, wide, round, teeth).
+    const heardAt = outCtx.currentTime - (outCtx.outputLatency || outCtx.baseLatency || 0) + LIP_LEAD;
+    const lp = lipAt(heardAt);
+    if (lp) { ov.talk = lp; lastLipOk = true; }
+    else if (playEnd > outCtx.currentTime) ov.talk = { open: Math.min(0.95, outLevel() * 7), wide: 0.6, round: 0, teeth: 0 };
+  }
+  // Eyes on you: the gaze and a slight turn of the whole face follow the person the camera sees.
+  if (cam.present && state !== 'sleep' && state !== 'think' && !reduce) {
+    const gx = clamp((0.5 - cam.x) * 2.1, -0.8, 0.8), gy = clamp((cam.y - 0.45) * 1.6, -0.45, 0.45);
+    tgt.lookX = gx; tgt.lookY = gy;
+    p.x += gx * 7; p.y += gy * 4; p.roll -= gx * 2.5;
+    nextLook = now + 2500;
+    // A smile from you, held for half a second, gets a smile back (only while Moon is idle).
+    if (cam.smile > 0.55 && state === 'idle' && emotion === 'neutral') {
+      if (!smileFrom) smileFrom = now;
+      else if (now - smileFrom > 500 && now > smileBackUntil + 6000) { express('smile'); smileBackUntil = now + 2600; }
+    } else smileFrom = 0;
+  }
+  if (smileBackUntil && now > smileBackUntil) { if (emotion === 'smile' && state === 'idle') express('neutral'); smileBackUntil = 0; }
+  if (state === 'idle' && !reduce && emotion === 'neutral' && now > nextLook) {
+    const nx = Math.random() * 1.1 - 0.55, ny = Math.random() * 0.5 - 0.25;
+    impulse('lookX', (nx - cur.lookX) * 9); impulse('lookY', (ny - cur.lookY) * 9);
+    tgt.lookX = nx; tgt.lookY = ny; nextLook = now + 1800 + Math.random() * 4200;
+  }
+  if (ov.clock && now > ov.clockUntil) { ov.clock = null; if (emotion === 'time') express('neutral'); }
+  if (ov.timer && now >= ov.timer.end) {
+    timerDue = { label: ov.timer.label, at: now };
+    ov.timer = null; earcon('alarm'); express('surprised'); ui.cap.textContent = say("Time's up!", 'Hết giờ rồi ạ!');
+  }
+  ov.level *= 0.9;
+  drawFace(ctx, p, shape, ov, t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- Moon speaks first: a quiet spell while you are here, a yawn, a finished timer ----------
+// This side picks the moment (it knows whether you are here, typing, or on another tab); the server decides how
+// often, and Claude what to say, or to stay quiet. Unanswered openers make Moon wait twice as long; after three
+// in a row it waits until you talk to it again.
+const INIT = DEMO ? { first: 35000, every: 70000, yawnGap: 90000, here: 120000 }
+  : { first: 240000, every: 600000, yawnGap: 600000, here: 300000, sit: 45 * 60000 };
+let initiative = true, spent = false, quietSince = performance.now(), activityAt = 0, typedAt = 0, userTurns = 0, ignored = 0;
+let opener = null, nudgeAt = 0, nudges = 0, timerDue = null, yawnAt = -1e9, sitNudged = 0, soonAt = 0, answerListen = false, capBefore = '';
+['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'].forEach(function (n) {
+  window.addEventListener(n, function () { activityAt = performance.now(); if (n === 'keydown') typedAt = activityAt; }, { passive: true, capture: true });
+});
+function userSpoke() { userTurns++; ignored = 0; opener = null; soonAt = 0; }
+function linkUp() { return !!(ws && ws.readyState === 1); }
+function someoneHere(now) {
+  if (cam.stream) return cam.tracking && cam.present && now - cam.presentSince > 3000;
+  return userTurns > 0 && document.hasFocus() && now - activityAt < INIT.here;   // no camera: only while the page is in use
+}
+function mayNudge(now) {
+  if (!initiative || state !== 'idle' || recording || !linkUp() || nudgeAt || document.hidden) return false;
+  if (now - typedAt < 8000) return false;                                         // never cut in while you type
+  const ae = document.activeElement;
+  return !(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && ae.value.trim());
+}
+function sendNudge(kind, extra) {
+  const now = performance.now();
+  const msg = Object.assign({ type: 'nudge', kind: kind, lang: lang, image: camSnapshot(), ignored: ignored,
+    quiet_s: Math.round((now - quietSince) / 1000), sit_min: cam.present && cam.sitSince ? Math.round((now - cam.sitSince) / 60000) : 0 }, extra || {});
+  nudgeAt = now; lastByVoice = false; capBefore = ui.cap.textContent;
+  setState('think'); express(kind === 'yawn' ? 'yawning' : 'idea'); ui.cap.textContent = '…';
+  ws.send(JSON.stringify(msg));
+  emit('nudge', { kind: kind });
+}
+setInterval(function () {
+  const now = performance.now();
+  if (nudgeAt && now - nudgeAt > 30000) { nudgeAt = 0; if (state === 'think') { setState('idle'); express('neutral'); } }
+  if (opener && opener.at && now - opener.at > 45000) { ignored++; opener = null; }
+  if (timerDue) {
+    if (now - timerDue.at > 20000) timerDue = null;
+    else if (initiative && state === 'idle' && !recording && linkUp() && !nudgeAt) { const lb = timerDue.label; timerDue = null; sendNudge('timer', { label: lb }); }
+    return;
+  }
+  if (!mayNudge(now)) return;
+  if (soonAt) { if (now > soonAt) { soonAt = 0; sendNudge('quiet', { asked: true }); } return; }
+  if (spent || ignored >= 3 || !someoneHere(now)) return;
+  const sitting = !!(INIT.sit && cam.present && cam.sitSince && now - cam.sitSince > INIT.sit && sitNudged !== cam.sitSince);
+  const wait = sitting ? 60000 : (nudges === 0 ? INIT.first : INIT.every) * Math.pow(2, ignored);
+  if (now - quietSince < wait) return;
+  if (sitting) sitNudged = cam.sitSince;
+  sendNudge('quiet');
+}, 2000);
+// Yawns are catching: Moon yawns back at once, then says something kind.
+cam.onYawn = function () {
+  const now = performance.now();
+  if (!initiative || state !== 'idle' || recording || nudgeAt || !linkUp() || now - yawnAt < INIT.yawnGap) return;
+  yawnAt = now; express('yawning');
+  setTimeout(function () { if (state === 'idle' && !recording && !nudgeAt && linkUp()) sendNudge('yawn'); }, 1400);
+};
+function setInitiative(on) { initiative = !!on; if (on) { ignored = 0; } else soonAt = 0; hud(); emit('initiative', { on: initiative }); }
+
+// ---------- Controls ----------
+function setLang(l) {
+  if (l === lang) return;
+  lang = l === 'vi' ? 'vi' : 'en';
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'reset' }));
+  ui.cap.textContent = say('Moon speaks English now.', 'Giờ Moon nói tiếng Việt.');
+  setState(state); hud(); emit('lang', { lang: lang });
+}
+function setCamera(on) { cam.want = !!on; if (cam.want) camStart(); else camStop(); hud(); emit('camera', { on: cam.want }); }
+function toggleSleep() { ensureOut(); if (state === 'sleep') wake(); else goSleep(); }
+ui.glass.addEventListener('click', startListening);
+document.addEventListener('keydown', function (e) {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tg = e.target && e.target.tagName;
+  if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || tg === 'BUTTON' || (e.target && e.target.isContentEditable)) return;
+  if (e.code === 'Space') { e.preventDefault(); startListening(); }
+  else if (e.code === 'KeyS') toggleSleep();
+  else if (e.code === 'KeyL') setLang(lang === 'en' ? 'vi' : 'en');
+  else if (e.code === 'KeyC') { conversation = !conversation; hud(); emit('conversation', { on: conversation }); }
+  else if (e.code === 'KeyV') setCamera(!cam.want);
+  else if (e.code === 'KeyI') setInitiative(!initiative);
+  else if (e.code === 'KeyP') { cam.preview = !cam.preview; camUi(); }
+});
+window.moonSay = function (text) {
+  ensureOut();
+  if (state === 'sleep') wake();
+  if (!(ws && ws.readyState === 1) || state === 'think') return false;
+  if (recording) { recording = false; ws.send(JSON.stringify({ type: 'cancel' })); }
+  if (state === 'speak') stopPlayback();
+  tEndSpeech = performance.now(); gotAudio = false; lastByVoice = false; answerListen = false; userSpoke(); setState('think');
+  ws.send(JSON.stringify({ type: 'text', text: text, lang: lang, image: camSnapshot() }));
+  emit('said', { text: text });
+  return true;
+};
+window.moonCam = cam;
+window.moonApi = {
+  talk: startListening, say: window.moonSay, setLang: setLang, setCamera: setCamera, toggleSleep: toggleSleep,
+  setConversation: function (on) { conversation = !!on; hud(); emit('conversation', { on: conversation }); },
+  express: function (name) { if (state === 'idle' && PRESETS[name]) { express(name); return true; } return false; },
+  setInitiative: setInitiative, initiative: function () { return initiative; },
+  // "Let Moon start a chat": speak first after a few quiet seconds instead of the usual wait.
+  nudgeSoon: function () { if (!linkUp()) return false; if (!initiative) setInitiative(true); soonAt = performance.now() + 6000; return true; },
+  state: function () { return state; }, lang: function () { return lang; }, ready: function () { return !!(ws && ws.readyState === 1); }
+};
+express('neutral'); setState('boot'); connect(); hud(); camStart();
+
+// ---------- Moon live demo page: everything around the device (runs after device.js) ----------
+(function () {
+  const T = {
+    en: {
+      camview: "Moon's view", link_boot: 'Connecting…', link_up: 'Online', link_down: 'Reconnecting…', link_busy: 'Busy, retrying soon',
+      mic_talk: 'Talk', mic_stop: 'Stop', mic_wait: 'Thinking', mic_cut: 'Interrupt', mic_wake: 'Wake',
+      placeholder: 'Type to Moon…', send: 'Send', camera: 'Camera', handsfree: 'Hands-free', first: 'Speaks first', sleep: 'Sleep', wake: 'Wake up',
+      cam_off: 'off', cam_start: 'starting…', cam_load: 'loading tracker…', cam_you: 'sees you', cam_none: 'nobody in view', cam_err: 'blocked',
+      h1: 'Meet Moon',
+      lede: 'A little companion for your desk with a face made of light. Moon listens, talks back, follows you with its eyes, starts a chat now and then, and remembers the people who ask it to. This is the working software prototype, so go ahead and talk to it.',
+      f1: '100 expressions', f2: 'English and Vietnamese', f3: 'Replies in about 3–4 seconds',
+      try_h: 'Try these', try_sub: 'Tap a card to send it, or tap the mic and say it out loud.', progress: '{n} of {m} tried',
+      g_talk: 'Talk', g_home: 'Around the house', g_cam: 'With the camera', g_care: 'Looking after you',
+      camFirst: 'Turning the camera on. Allow it, then tap the card again.', waitMoon: 'Moon is busy. Try again in a moment.',
+      fillName: 'Type your name in the box, then press Enter.', notReady: 'Moon is still connecting…',
+      firstHint: 'Okay, stay quiet for a few seconds…', yawnHint: 'Give Moon a big, slow yawn in front of the camera.',
+      firstDone: 'Moon has already started a few chats this visit.',
+      ev_quiet: 'spoke first', ev_yawn: 'saw a yawn', ev_timer: 'timer done', ev_arrive: 'saw you',
+      faces_h: 'Make a face', faces_sub: 'Moon has 100 expressions. Tap one to see it on Moon, no talking needed.', faces_busy: 'Wait until Moon is idle, then tap again.',
+      log_h: 'Conversation', log_sub: 'What you and Moon say, with the expression and action Moon chose.', log_empty: 'Your conversation with Moon shows up here.',
+      you: 'You', you_voice: 'You, by voice', moon: 'Moon',
+      fid_rem: 'Face ID remembered {name} for this visit', fid_forgot: 'Face ID forgot {name}', fid_fail: "Face ID couldn't see one clear face",
+      how_h: 'How Moon works', how_sub: 'Four steps, each time you talk to it.',
+      how1_t: 'Hear', how1: 'Whisper, running on our server, turns your voice into text. Typing skips this step.',
+      how2_t: 'See', how2: "Your browser tracks your face so Moon's eyes follow you. With each message one small still lets Moon see what you show it, and Face ID recognises people who asked to be remembered.",
+      how3_t: 'Think', how3: 'Claude, by Anthropic, writes the reply and picks one of 100 expressions and any action, like a timer.',
+      how4_t: 'Speak', how4: "The reply is spoken aloud, and Moon's mouth follows the sounds of each word.",
+      live_h: 'Live numbers',
+      priv_h: 'Your privacy',
+      priv1: 'The camera and microphone stay off until you turn them on. Face tracking runs inside your browser.',
+      priv2: "When you talk to Moon, or Moon speaks first, your words and, if the camera is on, one small still go to our server and to Anthropic's Claude to write the reply. We don't keep photos or recordings.",
+      priv3: 'Face ID remembers your face only if you ask, and only for this visit. Closing the tab forgets it.',
+      priv4: "We keep a text log of conversations and feedback for up to 30 days to improve Moon, so please don't share anything private.",
+      priv5: 'The AC, music and weather are simulated.',
+      fb_h: 'Tell us what you think', fb_q: 'How did Moon feel to talk to?', fb_lo: 'Not great', fb_hi: 'Loved it',
+      fb_ph: 'What worked, what felt off, what would you want Moon to do?', fb_send: 'Send feedback',
+      fb_thanks: 'Thank you, we got it!', fb_err: "Couldn't send. Please try again.", fb_empty: 'Pick a score or write a few words first.',
+      notice_daily_limit: "Moon has reached today's demo limit. Faces and the camera still work; come back tomorrow to talk.",
+      notice_session_limit: 'This visit has reached its message limit. Reload the page to start again.',
+      notice_ip_limit: "You've talked a lot today! Come back tomorrow.",
+      footer: 'Moon is a software prototype. The device itself comes later.'
+    },
+    vi: {
+      camview: 'Moon đang thấy', link_boot: 'Đang kết nối…', link_up: 'Trực tuyến', link_down: 'Đang kết nối lại…', link_busy: 'Đang bận, lát thử lại',
+      mic_talk: 'Nói', mic_stop: 'Dừng', mic_wait: 'Đang nghĩ', mic_cut: 'Ngắt lời', mic_wake: 'Đánh thức',
+      placeholder: 'Gõ cho Moon…', send: 'Gửi', camera: 'Camera', handsfree: 'Rảnh tay', first: 'Tự bắt chuyện', sleep: 'Ngủ', wake: 'Đánh thức',
+      cam_off: 'tắt', cam_start: 'đang bật…', cam_load: 'đang tải…', cam_you: 'đang thấy bạn', cam_none: 'chưa thấy ai', cam_err: 'bị chặn',
+      h1: 'Làm quen với Moon',
+      lede: 'Một người bạn nhỏ trên bàn làm việc, với gương mặt làm từ ánh sáng. Moon lắng nghe, trò chuyện, đưa mắt nhìn theo bạn, thỉnh thoảng tự bắt chuyện, và nhớ những ai nhờ Moon nhớ. Đây là bản mẫu phần mềm đang chạy thật, bạn cứ nói chuyện với Moon nhé.',
+      f1: '100 biểu cảm', f2: 'Tiếng Việt và tiếng Anh', f3: 'Trả lời trong khoảng 3–4 giây',
+      try_h: 'Thử những câu này', try_sub: 'Chạm vào một thẻ để gửi, hoặc bấm micro rồi nói thành tiếng.', progress: 'Đã thử {n}/{m}',
+      g_talk: 'Trò chuyện', g_home: 'Trong nhà', g_cam: 'Với camera', g_care: 'Quan tâm bạn',
+      camFirst: 'Đang bật camera. Bạn cho phép rồi chạm lại vào thẻ nhé.', waitMoon: 'Moon đang bận, chút nữa thử lại nhé.',
+      fillName: 'Gõ tên bạn vào ô rồi bấm Enter.', notReady: 'Moon vẫn đang kết nối…',
+      firstHint: 'Rồi, bạn im lặng vài giây nhé…', yawnHint: 'Bạn ngáp một cái thật to, thật chậm trước camera nhé.',
+      firstDone: 'Lần ghé này Moon đã tự bắt chuyện mấy lần rồi.',
+      ev_quiet: 'tự bắt chuyện', ev_yawn: 'thấy bạn ngáp', ev_timer: 'hết giờ', ev_arrive: 'thấy bạn',
+      faces_h: 'Đổi biểu cảm', faces_sub: 'Moon có 100 biểu cảm. Chạm để xem trên mặt Moon, không cần nói gì.', faces_busy: 'Chờ Moon rảnh rồi chạm lại nhé.',
+      log_h: 'Cuộc trò chuyện', log_sub: 'Những gì bạn và Moon nói, kèm biểu cảm và việc Moon chọn làm.', log_empty: 'Cuộc trò chuyện với Moon sẽ hiện ở đây.',
+      you: 'Bạn', you_voice: 'Bạn (giọng nói)', moon: 'Moon',
+      fid_rem: 'Face ID đã nhớ {name} trong lần ghé này', fid_forgot: 'Face ID đã quên {name}', fid_fail: 'Face ID chưa thấy rõ một khuôn mặt',
+      how_h: 'Moon hoạt động thế nào', how_sub: 'Bốn bước, mỗi lần bạn nói chuyện với Moon.',
+      how1_t: 'Nghe', how1: 'Whisper chạy trên máy chủ của Moon chuyển giọng nói thành chữ. Gõ chữ thì bỏ qua bước này.',
+      how2_t: 'Nhìn', how2: 'Trình duyệt theo dõi khuôn mặt để mắt Moon nhìn theo bạn. Mỗi lần nhắn, một ảnh nhỏ giúp Moon thấy thứ bạn đưa ra, và Face ID nhận ra những ai đã nhờ Moon nhớ mặt.',
+      how3_t: 'Nghĩ', how3: 'Claude của Anthropic viết câu trả lời, chọn một trong 100 biểu cảm và việc cần làm, ví dụ hẹn giờ.',
+      how4_t: 'Nói', how4: 'Câu trả lời được đọc thành tiếng, khẩu hình miệng Moon khớp với âm của từng chữ.',
+      live_h: 'Số đo trực tiếp',
+      priv_h: 'Quyền riêng tư',
+      priv1: 'Camera và micro tắt cho tới khi bạn bật. Việc theo dõi khuôn mặt chạy ngay trong trình duyệt của bạn.',
+      priv2: 'Khi bạn nói chuyện hoặc Moon tự bắt chuyện, lời bạn nói và (nếu bật camera) một ảnh nhỏ được gửi tới máy chủ của Moon và tới Claude của Anthropic để viết câu trả lời. Moon không lưu ảnh hay bản ghi âm.',
+      priv3: 'Face ID chỉ nhớ mặt bạn khi bạn nhờ, và chỉ trong lần ghé này. Đóng tab là Moon quên.',
+      priv4: 'Moon lưu nhật ký chữ của cuộc trò chuyện và góp ý tối đa 30 ngày để cải thiện, nên bạn đừng chia sẻ điều gì riêng tư nhé.',
+      priv5: 'Điều hòa, nhạc và thời tiết đều là mô phỏng.',
+      fb_h: 'Góp ý cho Moon', fb_q: 'Bạn thấy nói chuyện với Moon thế nào?', fb_lo: 'Chưa ổn', fb_hi: 'Rất thích',
+      fb_ph: 'Điều gì ổn, điều gì chưa ổn, bạn muốn Moon làm được gì?', fb_send: 'Gửi góp ý',
+      fb_thanks: 'Cảm ơn bạn, Moon đã nhận được!', fb_err: 'Chưa gửi được, bạn thử lại nhé.', fb_empty: 'Bạn chọn điểm hoặc viết vài chữ trước nhé.',
+      notice_daily_limit: 'Hôm nay Moon đã hết lượt trò chuyện demo. Biểu cảm và camera vẫn dùng được; mai bạn quay lại nói chuyện nhé.',
+      notice_session_limit: 'Lần ghé này đã hết lượt nhắn. Bạn tải lại trang để bắt đầu lại nhé.',
+      notice_ip_limit: 'Hôm nay bạn đã trò chuyện nhiều rồi, mai quay lại nhé!',
+      footer: 'Moon đang là bản mẫu phần mềm. Thiết bị thật sẽ ra sau.'
+    }
+  };
+  const GROUP_VI = { Joy: 'Vui', Love: 'Yêu thương', Calm: 'Bình yên', Curious: 'Tò mò', Thinking: 'Suy nghĩ', Surprise: 'Ngạc nhiên', Sad: 'Buồn',
+    Nervous: 'Lo lắng', Angry: 'Giận', Meh: 'Chán', Tired: 'Mệt', Playful: 'Tinh nghịch', Social: 'Giao tiếp', Status: 'Trạng thái' };
+  // Cards: k = feature key (ticked when tried), g = group, cam = needs the camera, fill = puts a template in the box.
+  const PROMPTS = [
+    { k: 'voice', g: 'talk', voice: true, en: ['Talk out loud', 'tap, speak, then pause'], vi: ['Nói thành tiếng', 'chạm, nói, rồi ngừng một chút'] },
+    { k: 'hello', g: 'talk', en: ['Hi Moon! What can you do?'], vi: ['Chào Moon! Bạn làm được những gì?'] },
+    { k: 'joke', g: 'talk', en: ['Tell me a joke'], vi: ['Kể chuyện cười đi'] },
+    { k: 'first', g: 'talk', nudge: true, en: ['Let Moon start a chat', 'stay quiet for a few seconds'], vi: ['Để Moon bắt chuyện', 'im lặng vài giây'] },
+    { k: 'timer', g: 'home', en: ['Set a timer for 10 seconds', 'a countdown appears on its face'], vi: ['Hẹn giờ 10 giây', 'đồng hồ đếm ngược hiện trên mặt'] },
+    { k: 'time', g: 'home', en: ['What time is it?'], vi: ['Mấy giờ rồi?'] },
+    { k: 'weather', g: 'home', en: ["What's the weather tomorrow?", 'simulated'], vi: ['Ngày mai thời tiết thế nào?', 'mô phỏng'] },
+    { k: 'ac', g: 'home', en: ['Turn on the AC at 24 degrees', 'simulated'], vi: ['Bật điều hòa 24 độ', 'mô phỏng'] },
+    { k: 'music', g: 'home', en: ['Play some music', 'simulated'], vi: ['Bật nhạc đi', 'mô phỏng'] },
+    { k: 'see', g: 'cam', cam: true, en: ['What do you see right now?', 'hold something up first'], vi: ['Bạn đang thấy gì?', 'giơ một món đồ lên trước'] },
+    { k: 'remember', g: 'cam', cam: true, fill: true, en: ['My name is … Please remember my face.', 'type your name'], vi: ['Mình tên là … Nhớ mặt mình nhé.', 'gõ tên của bạn'] },
+    { k: 'who', g: 'cam', cam: true, en: ['Do you know who I am?'], vi: ['Bạn có biết mình là ai không?'] },
+    { k: 'forget', g: 'cam', cam: true, en: ['Please forget my face'], vi: ['Quên mặt mình đi nhé'] },
+    { k: 'yawn', g: 'cam', cam: true, yawn: true, en: ['Yawn at Moon', 'yawns are catching'], vi: ['Ngáp với Moon', 'ngáp hay lây lắm'] },
+    { k: 'tired', g: 'care', en: ["I'm a bit tired today", 'Moon looks after you'], vi: ['Hôm nay mình hơi mệt', 'Moon quan tâm bạn'] },
+    { k: 'night', g: 'care', en: ['Good night, Moon', 'Moon goes to sleep'], vi: ['Chúc Moon ngủ ngon', 'Moon đi ngủ'] }
+  ];
+  const FILL = { en: ['My name is . Please remember my face.', 11], vi: ['Mình tên là . Nhớ mặt mình nhé.', 12] };
+  const EVENT_KEY = { quiet: 'first', yawn: 'yawn' };
+  const ACTION_KEY = { timer: 'timer', time: 'time', weather: 'weather', ac: 'ac', music: 'music', sleep: 'night', remember_face: 'remember', forget_face: 'forget' };
+  const $ = function (id) { return document.getElementById(id); };
+  const narrow = function () { return window.matchMedia('(max-width: 920px)').matches; };
+
+  let L = moonApi.lang(), group = GROUPS[0].name, link = 'boot', turns = 0, rating = null, faceTimer = 0, flashTimer = 0, notice = '';
+  const tried = new Set();
+  function t(k, vars) {
+    let s = (T[L] && T[L][k]) || T.en[k] || k;
+    if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+    return s;
+  }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function flash(msg) { $('flash').textContent = msg; clearTimeout(flashTimer); flashTimer = setTimeout(function () { $('flash').textContent = ''; }, 4500); }
+
+  // ---------- Language ----------
+  function applyText() {
+    document.documentElement.lang = L;
+    document.querySelectorAll('[data-t]').forEach(function (e) { if (e.id !== 'sleeplabel') e.textContent = t(e.dataset.t); });
+    document.querySelectorAll('[data-tp]').forEach(function (e) { e.placeholder = t(e.dataset.tp); });
+    document.querySelectorAll('[data-ta]').forEach(function (e) { e.setAttribute('aria-label', t(e.dataset.ta)); });
+    document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === L)); });
+    renderTries(); renderTabs(); renderRate(); paintLink(); paintControls();
+    if (notice) showNotice(notice);
+  }
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.lang === L) return;
+      L = b.dataset.lang; try { localStorage.setItem('moon_lang', L); } catch (e) { /* private mode */ }
+      moonApi.setLang(L); applyText();
+    });
+  });
+
+  // ---------- Things to try ----------
+  function renderTries() {
+    const box = $('tries'); box.textContent = '';
+    ['talk', 'home', 'cam', 'care'].forEach(function (g) {
+      box.append(el('div', 'glabel', t('g_' + g)));
+      const grid = el('div', 'tries');
+      PROMPTS.filter(function (p) { return p.g === g; }).forEach(function (p) {
+        const b = el('button', 'try'); b.type = 'button'; b.dataset.k = p.k;
+        if (tried.has(p.k)) b.dataset.done = '';
+        b.append(el('b', null, p[L][0]));
+        if (p[L][1]) b.append(el('small', null, p[L][1]));
+        b.addEventListener('click', function () { runPrompt(p); });
+        grid.append(b);
+      });
+      box.append(grid);
+    });
+    $('progress').textContent = t('progress', { n: tried.size, m: PROMPTS.length });
+  }
+  function mark(k) {
+    if (!k || tried.has(k)) return;
+    tried.add(k);
+    const b = document.querySelector('.try[data-k="' + k + '"]'); if (b) b.dataset.done = '';
+    $('progress').textContent = t('progress', { n: tried.size, m: PROMPTS.length });
+  }
+  function toStage() { if (narrow()) $('stage').scrollIntoView({ block: 'start' }); }
+  function runPrompt(p) {
+    if (p.voice) { toStage(); moonApi.talk(); mark('voice'); return; }
+    if (p.cam && !moonCam.want) { moonApi.setCamera(true); flash(t('camFirst')); toStage(); return; }
+    if (p.yawn) { flash(t('yawnHint')); toStage(); return; }
+    if (p.nudge) { if (!moonApi.nudgeSoon()) { flash(t('notReady')); return; } flash(t('firstHint')); toStage(); return; }
+    if (p.fill) {
+      const inp = $('say'); inp.value = FILL[L][0]; toStage(); inp.focus();
+      try { inp.setSelectionRange(FILL[L][1], FILL[L][1]); } catch (e) { /* some mobile keyboards */ }
+      flash(t('fillName')); return;
+    }
+    if (!moonApi.ready()) { flash(t('notReady')); return; }
+    if (moonApi.say(p[L][0]) === false) { flash(t('waitMoon')); return; }
+    mark(p.k); toStage();
+  }
+
+  // ---------- Composer, mic and toggles ----------
+  $('composer').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const inp = $('say'), text = inp.value.trim();
+    if (!text) return;
+    if (!moonApi.ready()) { flash(t('notReady')); return; }
+    if (moonApi.say(text) === false) { flash(t('waitMoon')); return; }
+    if (/remember my face|nhớ mặt/i.test(text)) mark('remember');
+    inp.value = ''; inp.blur();
+  });
+  $('mic').addEventListener('click', function () { moonApi.talk(); mark('voice'); });
+  $('tgcam').addEventListener('click', function () { moonApi.setCamera(!moonCam.want); paintControls(); });
+  $('tghands').addEventListener('click', function () { hands = !hands; moonApi.setConversation(hands); paintControls(); });
+  $('tginit').addEventListener('click', function () { moonApi.setInitiative(!moonApi.initiative()); paintControls(); });
+  $('tgsleep').addEventListener('click', function () { moonApi.toggleSleep(); });
+  let hands = true, asleep = false;
+  function paintControls() {
+    const st = moonApi.state();
+    const lab = st === 'listen' ? 'mic_stop' : st === 'think' ? 'mic_wait' : st === 'speak' ? 'mic_cut' : st === 'sleep' ? 'mic_wake' : 'mic_talk';
+    $('miclabel').textContent = t(lab); $('mic').disabled = st === 'think';
+    $('mic').setAttribute('aria-label', t(lab));
+    $('tgcam').setAttribute('aria-pressed', String(!!moonCam.want));
+    $('tghands').setAttribute('aria-pressed', String(hands));
+    $('tginit').setAttribute('aria-pressed', String(moonApi.initiative()));
+    $('tgsleep').setAttribute('aria-pressed', String(asleep));
+    $('sleeplabel').textContent = t(asleep ? 'wake' : 'sleep');
+    paintCam();
+  }
+  function paintCam() {
+    const c = moonCam;
+    const k = c.err && !c.stream ? 'cam_err' : !c.want ? 'cam_off' : !c.stream ? 'cam_start' : !c.tracking ? 'cam_load' : c.present ? 'cam_you' : 'cam_none';
+    $('camstat').textContent = t(k);
+    if (c.err && !c.stream && c.want) { c.want = false; $('tgcam').setAttribute('aria-pressed', 'false'); }
+  }
+  setInterval(paintCam, 600);
+
+  // ---------- Expressions ----------
+  function renderTabs() {
+    const tabs = $('tabs'); tabs.textContent = '';
+    GROUPS.forEach(function (g) {
+      const b = el('button', 'tab', L === 'vi' ? (GROUP_VI[g.name] || g.name) : g.name);
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(g.name === group));
+      b.addEventListener('click', function () { group = g.name; renderTabs(); });
+      tabs.append(b);
+    });
+    const chips = $('chips'); chips.textContent = '';
+    const g = GROUPS.filter(function (x) { return x.name === group; })[0] || GROUPS[0];
+    g.items.forEach(function (name) {
+      const c = el('button', 'chip', LABELS[name] || name); c.type = 'button'; c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function () {
+        if (!moonApi.express(name)) { flash(t('faces_busy')); return; }
+        chips.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+        clearTimeout(faceTimer);
+        faceTimer = setTimeout(function () { if (moonApi.state() === 'idle') moonApi.express('neutral'); c.setAttribute('aria-pressed', 'false'); }, 4500);
+        toStage();
+      });
+      chips.append(c);
+    });
+  }
+
+  // ---------- Conversation log ----------
+  function addMsg(kind, label, text, badges) {
+    const log = $('log'), empty = log.querySelector('.empty'); if (empty) empty.remove();
+    const m = el('div', 'msg ' + kind), who = el('div', 'who', label);
+    (badges || []).forEach(function (b) { if (b) who.append(el('span', 'badge', b)); });
+    m.append(who); if (text) m.append(el('p', null, text));
+    log.append(m);
+    while (log.children.length > 60) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  function addSys(text) { const log = $('log'), empty = log.querySelector('.empty'); if (empty) empty.remove(); log.append(el('div', 'sys', text)); log.scrollTop = log.scrollHeight; }
+
+  // ---------- Link and notices ----------
+  function paintLink() { $('linkpill').dataset.link = link; $('linktext').textContent = t('link_' + link); }
+  function showNotice(kind) { notice = kind; const n = $('notice'); n.textContent = t('notice_' + kind); n.hidden = false; }
+
+  // ---------- Events from the device ----------
+  window.addEventListener('moon', function (ev) {
+    const d = ev.detail || {};
+    if (d.type === 'state') paintControls();
+    else if (d.type === 'link') { link = d.up ? 'up' : d.busy ? 'busy' : 'down'; paintLink(); }
+    else if (d.type === 'said') addMsg('you', t('you'), d.text);
+    else if (d.type === 'heard' && d.text && d.voice) addMsg('you', t('you_voice'), d.text);
+    else if (d.type === 'reply') {
+      turns++;
+      const a = d.action && d.action.type && d.action.type !== 'none' ? d.action.type.replace('_', ' ') : '';
+      addMsg('moon', t('moon'), d.say, [d.event ? t('ev_' + d.event) : '', LABELS[d.emotion] || d.emotion, a]);
+      if (d.action) mark(ACTION_KEY[d.action.type]);
+      if (d.event) mark(EVENT_KEY[d.event]);
+    } else if (d.type === 'faceid') addSys(d.event === 'remembered' ? t('fid_rem', { name: d.name }) : d.event === 'forgotten' ? t('fid_forgot', { name: d.name }) : t('fid_fail'));
+    else if (d.type === 'notice') showNotice(d.kind);
+    else if (d.type === 'quiet' && d.reason === 'visit_cap') flash(t('firstDone'));
+    else if (d.type === 'quiet' && d.reason === 'too_soon') flash(t('waitMoon'));
+    else if (d.type === 'initiative') paintControls();
+    else if (d.type === 'sleep') { asleep = d.asleep; paintControls(); }
+    else if (d.type === 'camera') paintControls();
+    else if (d.type === 'conversation') { hands = d.on; paintControls(); }
+    else if (d.type === 'lang' && d.lang !== L) { L = d.lang; applyText(); }
+  });
+  moonCam.onError = function () { paintControls(); };
+
+  // ---------- Feedback ----------
+  function renderRate() {
+    const box = $('rate'); box.textContent = '';
+    box.append(el('small', null, t('fb_lo')));
+    for (let i = 1; i <= 5; i++) {
+      const b = el('button', null, String(i)); b.type = 'button'; b.setAttribute('aria-pressed', String(rating === i));
+      b.addEventListener('click', function () { rating = rating === i ? null : i; renderRate(); });
+      box.append(b);
+    }
+    box.append(el('small', null, t('fb_hi')));
+  }
+  $('fbsend').addEventListener('click', function () {
+    const text = $('fbtext').value.trim();
+    if (!rating && !text) { $('fbmsg').textContent = t('fb_empty'); return; }
+    $('fbsend').disabled = true;
+    fetch(window.MOON_API + '/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating: rating, text: text, lang: L, turns: turns, tried: Array.from(tried) }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        $('fbmsg').textContent = j && j.ok ? t('fb_thanks') : t('fb_err');
+        if (j && j.ok) { $('fbtext').value = ''; rating = null; renderRate(); }
+      })
+      .catch(function () { $('fbmsg').textContent = t('fb_err'); })
+      .then(function () { $('fbsend').disabled = false; });
+  });
+
+  // Is Moon resting (daily budget used up)? Asked once the server is found (its address may come from backend.json).
+  let statusAsked = false;
+  window.addEventListener('moon', function (ev) {
+    if (statusAsked || !ev.detail || ev.detail.type !== 'link' || !ev.detail.up) return;
+    statusAsked = true;
+    fetch(window.MOON_API + '/api/status').then(function (r) { return r.json(); }).then(function (s) { if (s && s.resting) showNotice('daily_limit'); }).catch(function () { /* the pill says so */ });
+  });
+
+  applyText();
+})();
+
+</script>
+</body>
+</html>
